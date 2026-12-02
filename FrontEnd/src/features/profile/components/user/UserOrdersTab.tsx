@@ -86,7 +86,12 @@ export default function UserOrdersTab({ userOrders, onRefreshOrders }: UserOrder
       product: {
         id: pId,
         title: item.product_name || item.title || item.product_id?.title || 'Sản phẩm',
-        image: item.product_id?.imageUrl || (item.product_id?.images && item.product_id?.images[0]) || item.product_id?.gallery?.[0],
+        image:
+          item.product_id?.imageEmoji ||
+          item.product_id?.gallery?.[0] ||
+          item.product_id?.imageUrl ||
+          (item.product_id?.images && item.product_id?.images[0]) ||
+          item.imageEmoji,
         sku: item.sku || item.product_id?.sku,
         price: item.unitPrice ?? item.unit_price ?? item.price ?? 0
       },
@@ -462,7 +467,12 @@ export default function UserOrdersTab({ userOrders, onRefreshOrders }: UserOrder
                     const itemSku = item.sku || item.product_id?.sku || ''
                     const itemPrice = item.unitPrice ?? item.unit_price ?? item.price ?? 0
                     const itemQty = item.quantity ?? item.qty ?? 1
-                    const rawImg = item.product_id?.imageUrl || (item.product_id?.images && item.product_id?.images[0]) || item.product_id?.gallery?.[0]
+                    const rawImg =
+                      item.product_id?.imageEmoji ||
+                      item.product_id?.gallery?.[0] ||
+                      item.product_id?.imageUrl ||
+                      (item.product_id?.images && item.product_id?.images[0]) ||
+                      item.imageEmoji
                     const itemImg = rawImg ? resolveImageUrl(rawImg) : null
                     const prodId = item.product_id?._id || item.product_id?.id || item.product_id || item.productId
 

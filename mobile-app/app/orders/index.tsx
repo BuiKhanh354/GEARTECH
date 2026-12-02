@@ -1,9 +1,10 @@
-import { Alert, FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { Alert, FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Ionicons } from '@expo/vector-icons'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { router } from 'expo-router'
 import { orderService } from '../../services/orderService'
+import { resolveImageUri } from '../../utils/image'
 import { confirmAsync } from '../../components/confirm'
 import { EmptyView, ErrorView, LoadingView } from '../../components/StateViews'
 import { OrderStatusBadge } from '../../components/ui'
@@ -63,7 +64,20 @@ export default function OrdersScreen() {
           const status = item.orderStatus ?? item.order_status ?? 'pending'
           const items = item.detailedItems?.length ? item.detailedItems : item.items ?? []
           const firstItem = items[0]
-          const firstTitle = firstItem?.title ?? firstItem?.product_name ?? 'Sản phẩm phần cứng'
+          const firstTitle =
+            firstItem?.title ??
+            firstItem?.product_name ??
+            (typeof firstItem?.product_id === 'object' ? firstItem.product_id?.title : undefined) ??
+            'Sản phẩm phần cứng'
+          const firstRawImg =
+            (typeof firstItem?.product_id === 'object'
+              ? firstItem.product_id?.imageEmoji || firstItem.product_id?.gallery?.[0]
+              : undefined) ??
+            (typeof firstItem?.productId === 'object'
+              ? firstItem.productId?.imageEmoji || firstItem.productId?.gallery?.[0]
+              : undefined) ??
+            firstItem?.imageEmoji
+          const firstImgUri = resolveImageUri(firstRawImg)
           const extra = items.length > 1 ? ` (+${items.length - 1} món khác)` : ''
           const total = item.finalAmount ?? Number(item.final_amount?.toString?.() ?? 0)
           const isPending = status === 'pending'
@@ -87,7 +101,15 @@ export default function OrdersScreen() {
               </Text>
 
               <View style={styles.itemSummaryRow}>
-                <Ionicons name="hardware-chip-outline" size={13} color={palette.muted} />
+                {firstImgUri ? (
+                  <Image
+                    source={{ uri: firstImgUri }}
+                    style={{ width: 28, height: 28, borderRadius: 6, backgroundColor: palette.surfaceAlt }}
+                    resizeMode="cover"
+                  />
+                ) : (
+                  <Ionicons name="hardware-chip-outline" size={13} color={palette.muted} />
+                )}
                 <Text style={styles.itemLine} numberOfLines={1}>
                   {firstTitle}{extra}
                 </Text>

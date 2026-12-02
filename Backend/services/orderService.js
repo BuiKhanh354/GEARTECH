@@ -57,7 +57,7 @@ const orderService = {
 
     const enrichedOrders = await Promise.all(orders.map(async (order) => {
       const orderItems = await OrderItem.find({ order_id: order._id })
-        .populate('product_id', 'title imageUrl images sku price');
+        .populate('product_id', 'title imageEmoji gallery imageUrl images sku price');
       
       const ordObj = order.toObject ? order.toObject() : order;
       if (orderItems.length > 0) {
@@ -91,7 +91,7 @@ const orderService = {
 
     const enrichedOrders = await Promise.all(orders.map(async (order) => {
       const orderItems = await OrderItem.find({ order_id: order._id })
-        .populate('product_id', 'title imageUrl images sku price');
+        .populate('product_id', 'title imageEmoji gallery imageUrl images sku price');
       
       const ordObj = order.toObject ? order.toObject() : order;
       if (orderItems.length > 0) {
@@ -152,7 +152,7 @@ const orderService = {
     }
 
     const orderItems = await OrderItem.find({ order_id: order._id })
-      .populate('product_id', 'title imageUrl images sku price stock');
+      .populate('product_id', 'title imageEmoji gallery imageUrl images sku price stock');
     const payment = await Payment.findOne({ order_id: order._id });
 
     const ordObj = order.toObject ? order.toObject() : order;

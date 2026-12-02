@@ -133,16 +133,19 @@ export interface CartResponse {
 }
 
 export interface OrderItem {
-  productId?: { _id: string; title?: string } | string
-  product_id?: { _id: string; title?: string } | string
+  productId?: { _id: string; title?: string; imageEmoji?: string; gallery?: string[] } | string
+  product_id?: { _id: string; title?: string; imageEmoji?: string; gallery?: string[] } | string
   product_name?: string
   title?: string
+  imageEmoji?: string
   sku?: string
   quantity?: number
   qty?: number
-  unit_price?: number
+  unitPrice?: number
+  unit_price?: { $numberDecimal?: string } | number
   price?: number
-  subtotal?: number
+  subtotalAmount?: number
+  subtotal?: { $numberDecimal?: string } | number
 }
 
 export interface Order {

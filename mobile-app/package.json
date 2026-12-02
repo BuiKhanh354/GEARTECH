@@ -31,8 +31,8 @@
     "typescript": "~6.0.3"
   },
   "scripts": {
-    "start": "expo start --go -c",
-    "start:lan": "expo start --go --host lan -c",
+    "start": "node scripts/start-expo.js --go --host lan -c",
+    "start:lan": "node scripts/start-expo.js --go --host lan -c",
     "start:usb": "adb reverse tcp:5000 tcp:5000 && adb reverse tcp:8081 tcp:8081 && expo start --go --localhost -c",
     "reverse": "adb reverse tcp:5000 tcp:5000 && adb reverse tcp:8081 tcp:8081",
     "tunnel": "expo start --go --tunnel -c",

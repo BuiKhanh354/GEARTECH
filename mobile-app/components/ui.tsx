@@ -96,7 +96,8 @@ export function Input({ label, error, style, ...props }: TextInputProps & { labe
         style={[
           styles.input,
           focused && { borderColor: palette.brand, backgroundColor: palette.surface },
-          error && { borderColor: palette.danger }
+          error && { borderColor: palette.danger },
+          style
         ]}
         placeholderTextColor={palette.faint}
         onFocus={() => setFocused(true)}

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Alert, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Ionicons } from '@expo/vector-icons'
@@ -6,6 +6,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useLocalSearchParams, router } from 'expo-router'
 import { catalogService } from '../../services/catalogService'
 import { cartService } from '../../services/cartService'
+import { resolveImageUri } from '../../utils/image'
 import { PriceText } from '../../components/PriceText'
 import { ErrorView, LoadingView } from '../../components/StateViews'
 import { Card, PrimaryButton } from '../../components/ui'
@@ -13,19 +14,18 @@ import { elevation, palette, radius, spacing, type } from '../../constants/theme
 import { useAuthStore } from '../../store/authStore'
 
 // =============================================================================
-// CHI TIẾT SẢN PHẨM (v2)
-// - Ảnh tỷ lệ vuông thống nhất + fallback khi lỗi
-// - PriceText size="detail" chuẩn hóa hiển thị giá & badge giảm thật
-// - Nhóm meta chip: Đánh giá, Tình trạng tồn kho, Đã bán, Thương hiệu
-// - Card thông tin cửa hàng riêng biệt
-// - Thanh mua hàng nổi (elevation.float) với bộ chọn số lượng bo tròn
+// CHI TIẾT SẢN PHẨM (v3 — tối ưu cho màn hình iPhone 11 Pro Max & Android)
+// - Ảnh studio resizeMode="contain" không bị cắt mép + hỗ trợ chọn nhiều ảnh gallery
+// - Bố cục giá -> tên -> badge trạng thái -> cam kết -> shop -> mô tả
+// - Thanh mua hàng đáy cân đối, đồng bộ chiều cao stepper & nút bấm
 // =============================================================================
 export default function ProductDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
   const token = useAuthStore((s) => s.token)
   const queryClient = useQueryClient()
   const [quantity, setQuantity] = useState(1)
-  const [imgFailed, setImgFailed] = useState(false)
+  const [selectedIdx, setSelectedIdx] = useState(0)
+  const [failedUris, setFailedUris] = useState<Record<string, boolean>>({})
 
   const product = useQuery({
     queryKey: ['product', id],
@@ -45,8 +45,25 @@ export default function ProductDetailScreen() {
     onError: (err: Error) => Alert.alert('Không thể thêm vào giỏ', err.message)
   })
 
+  const p = product.data
+
+  const galleryImages = useMemo(() => {
+    if (!p) return []
+    const rawList = [p.imageEmoji, ...(p.gallery ?? [])]
+    const seen = new Set<string>()
+    const resolved: string[] = []
+    for (const item of rawList) {
+      const uri = resolveImageUri(item)
+      if (uri && !seen.has(uri) && !failedUris[uri]) {
+        seen.add(uri)
+        resolved.push(uri)
+      }
+    }
+    return resolved
+  }, [p, failedUris])
+
   if (product.isLoading) return <LoadingView label="Đang tải chi tiết sản phẩm..." />
-  if (product.isError || !product.data) {
+  if (product.isError || !p) {
     return (
       <SafeAreaView style={styles.safe}>
         <ErrorView message="Không tải được thông tin sản phẩm." onRetry={() => product.refetch()} />
@@ -54,47 +71,80 @@ export default function ProductDetailScreen() {
     )
   }
 
-  const p = product.data
-  const isImage = Boolean(p.imageEmoji && p.imageEmoji.startsWith('http')) && !imgFailed
+  const activeImage = galleryImages[selectedIdx] ?? galleryImages[0] ?? null
   const shopName = p.shopId && typeof p.shopId === 'object' ? p.shopId.name : undefined
   const shopId = p.shopId && typeof p.shopId === 'object' ? p.shopId._id : undefined
   const canBuy = p.status === 'active' && p.stock > 0
+  const emojiFallback = p.imageEmoji && !resolveImageUri(p.imageEmoji) ? p.imageEmoji : ''
 
   return (
     <SafeAreaView style={styles.safe} edges={['bottom']}>
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
-        {/* Ảnh đại diện tỷ lệ vuông */}
-        <View style={styles.imageWrap}>
-          {isImage ? (
-            <Image
-              source={{ uri: p.imageEmoji }}
-              style={styles.image}
-              resizeMode="cover"
-              onError={() => setImgFailed(true)}
-            />
-          ) : (
-            <View style={styles.emojiFallback}>
-              <Text style={styles.emoji}>{p.imageEmoji && !imgFailed ? p.imageEmoji : ''}</Text>
-              <Ionicons name="image-outline" size={40} color={palette.faint} />
-              <Text style={styles.fallbackText}>GearTech Certified Product</Text>
-            </View>
-          )}
+        {/* Khu vực ảnh sản phẩm studio */}
+        <View style={styles.galleryStage}>
+          <View style={styles.imageWrap}>
+            {activeImage ? (
+              <Image
+                source={{ uri: activeImage }}
+                style={styles.image}
+                resizeMode="contain"
+                onError={() => setFailedUris((prev) => ({ ...prev, [activeImage]: true }))}
+              />
+            ) : (
+              <View style={styles.emojiFallback}>
+                {emojiFallback ? (
+                  <Text style={styles.emoji}>{emojiFallback}</Text>
+                ) : (
+                  <Ionicons name="hardware-chip-outline" size={48} color={palette.faint} />
+                )}
+                <Text style={styles.fallbackText}>GearTech Certified Product</Text>
+              </View>
+            )}
+
+            {galleryImages.length > 1 ? (
+              <View style={styles.counterBadge}>
+                <Text style={styles.counterText}>
+                  {Math.min(selectedIdx + 1, galleryImages.length)}/{galleryImages.length}
+                </Text>
+              </View>
+            ) : null}
+          </View>
+
+          {galleryImages.length > 1 ? (
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.thumbStrip}
+            >
+              {galleryImages.map((uri, idx) => {
+                const isSelected = idx === selectedIdx
+                return (
+                  <TouchableOpacity
+                    key={uri}
+                    style={[styles.thumbBox, isSelected && styles.thumbBoxActive]}
+                    activeOpacity={0.85}
+                    onPress={() => setSelectedIdx(idx)}
+                  >
+                    <Image source={{ uri }} style={styles.thumbImg} resizeMode="cover" />
+                  </TouchableOpacity>
+                )
+              })}
+            </ScrollView>
+          ) : null}
         </View>
 
         <View style={styles.body}>
-          {/* Card chính: Tên, Giá, Meta */}
+          {/* Card chính: Giá -> Tên -> Meta chips */}
           <Card style={styles.mainCard}>
-            <Text style={styles.title}>{p.title}</Text>
             <PriceText price={p.price} oldPrice={p.oldPrice} size="detail" />
+            <Text style={styles.title}>{p.title}</Text>
 
             <View style={styles.metaChipsRow}>
-              {/* Đánh giá */}
               <View style={styles.chip}>
                 <Ionicons name="star" size={13} color={palette.star} />
                 <Text style={styles.chipText}>{Number(p.rating ?? 5).toFixed(1)}</Text>
               </View>
 
-              {/* Tồn kho */}
               <View style={[styles.chip, canBuy ? styles.chipSuccess : styles.chipDanger]}>
                 <Ionicons
                   name={canBuy ? 'checkmark-circle-outline' : 'alert-circle-outline'}
@@ -102,11 +152,10 @@ export default function ProductDetailScreen() {
                   color={canBuy ? palette.success : palette.danger}
                 />
                 <Text style={[styles.chipText, { color: canBuy ? palette.success : palette.danger }]}>
-                  {p.stock > 0 ? `Còn ${p.stock} sản phẩm` : 'Hết hàng'}
+                  {p.stock > 0 ? `Còn ${p.stock} sp` : 'Hết hàng'}
                 </Text>
               </View>
 
-              {/* Đã bán */}
               {p.soldCount ? (
                 <View style={styles.chip}>
                   <Ionicons name="flash-outline" size={13} color={palette.brand} />
@@ -114,7 +163,6 @@ export default function ProductDetailScreen() {
                 </View>
               ) : null}
 
-              {/* Thương hiệu */}
               {p.brand ? (
                 <View style={styles.chip}>
                   <Ionicons name="pricetag-outline" size={12} color={palette.muted} />
@@ -124,32 +172,61 @@ export default function ProductDetailScreen() {
             </View>
           </Card>
 
+          {/* Cam kết dịch vụ */}
+          <View style={[styles.perksRow, elevation.card]}>
+            <View style={styles.perkItem}>
+              <Ionicons name="shield-checkmark-outline" size={16} color={palette.brand} />
+              <Text style={styles.perkText}>Chính hãng 100%</Text>
+            </View>
+            <View style={styles.perkDivider} />
+            <View style={styles.perkItem}>
+              <Ionicons name="sync-outline" size={16} color={palette.brand} />
+              <Text style={styles.perkText}>Đổi trả 7 ngày</Text>
+            </View>
+            <View style={styles.perkDivider} />
+            <View style={styles.perkItem}>
+              <Ionicons name="ribbon-outline" size={16} color={palette.brand} />
+              <Text style={styles.perkText}>Bảo hành uy tín</Text>
+            </View>
+          </View>
+
           {/* Card gian hàng */}
           {shopName ? (
             <TouchableOpacity
               style={[styles.shopCard, elevation.card]}
-              activeOpacity={0.8}
+              activeOpacity={0.82}
               onPress={() => shopId && router.push(`/shops/${shopId}`)}
             >
               <View style={styles.shopAvatar}>
-                <Ionicons name="storefront-outline" size={18} color="#fff" />
+                <Ionicons name="storefront" size={18} color="#fff" />
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={styles.shopName}>{shopName}</Text>
-                <Text style={styles.shopSub}>Nhà phân phối được xác thực</Text>
+                <Text style={styles.shopName} numberOfLines={1}>{shopName}</Text>
+                <Text style={styles.shopSub}>Đối tác GearTech được xác thực</Text>
               </View>
               <View style={styles.shopAction}>
                 <Text style={styles.shopActionText}>Xem shop</Text>
-                <Ionicons name="chevron-forward" size={14} color={palette.brand} />
+                <Ionicons name="chevron-forward" size={13} color={palette.brand} />
               </View>
             </TouchableOpacity>
           ) : null}
 
-          {/* Mô tả sản phẩm */}
+          {/* Mô tả & Thông số */}
           <Card style={styles.descCard}>
-            <Text style={styles.sectionTitle}>Mô tả & Thông số kỹ thuật</Text>
-            <Text style={styles.description}>{p.description}</Text>
-            {p.sku ? <Text style={styles.sku}>Mã SKU: {p.sku}</Text> : null}
+            <View style={styles.descHeader}>
+              <View style={styles.descTitleRow}>
+                <Ionicons name="document-text-outline" size={16} color={palette.brand} />
+                <Text style={styles.sectionTitle}>Mô tả & Thông số</Text>
+              </View>
+              {p.sku ? (
+                <View style={styles.skuBadge}>
+                  <Text style={styles.skuText}>{p.sku}</Text>
+                </View>
+              ) : null}
+            </View>
+            <Text style={styles.description}>
+              {p.description?.trim() || 'Sản phẩm chính hãng phân phối tại GearTech.'}
+            </Text>
           </Card>
         </View>
       </ScrollView>
@@ -161,7 +238,7 @@ export default function ProductDetailScreen() {
             <TouchableOpacity
               style={styles.qtyBtn}
               onPress={() => setQuantity(Math.max(1, quantity - 1))}
-              hitSlop={6}
+              hitSlop={8}
             >
               <Ionicons name="remove" size={16} color={palette.ink} />
             </TouchableOpacity>
@@ -169,7 +246,7 @@ export default function ProductDetailScreen() {
             <TouchableOpacity
               style={styles.qtyBtn}
               onPress={() => setQuantity(Math.min(p.stock, quantity + 1))}
-              hitSlop={6}
+              hitSlop={8}
             >
               <Ionicons name="add" size={16} color={palette.ink} />
             </TouchableOpacity>
@@ -178,7 +255,7 @@ export default function ProductDetailScreen() {
           {token ? (
             <View style={{ flex: 1 }}>
               <PrimaryButton
-                label="Thêm vào giỏ hàng"
+                label="Thêm vào giỏ"
                 icon="cart-outline"
                 onPress={() => addToCart.mutate()}
                 loading={addToCart.isPending}
@@ -218,16 +295,58 @@ const styles = StyleSheet.create({
     backgroundColor: palette.bg,
     paddingBottom: spacing.xxl
   },
+  galleryStage: {
+    backgroundColor: palette.surface,
+    borderBottomWidth: 1,
+    borderBottomColor: palette.border,
+    paddingBottom: spacing.sm
+  },
   imageWrap: {
     width: '100%',
-    aspectRatio: 1.15,
+    height: 290,
     backgroundColor: palette.surface,
     alignItems: 'center',
     justifyContent: 'center',
-    borderBottomWidth: 1,
-    borderBottomColor: palette.border
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
+    position: 'relative'
   },
   image: {
+    width: '100%',
+    height: '100%'
+  },
+  counterBadge: {
+    position: 'absolute',
+    right: spacing.md,
+    bottom: spacing.sm,
+    backgroundColor: 'rgba(15, 23, 42, 0.7)',
+    paddingHorizontal: 9,
+    paddingVertical: 3,
+    borderRadius: radius.pill
+  },
+  counterText: {
+    color: '#fff',
+    fontSize: 11,
+    fontWeight: '700'
+  },
+  thumbStrip: {
+    paddingHorizontal: spacing.md,
+    paddingTop: spacing.xs,
+    gap: spacing.sm
+  },
+  thumbBox: {
+    width: 52,
+    height: 52,
+    borderRadius: radius.sm,
+    borderWidth: 1.5,
+    borderColor: palette.border,
+    overflow: 'hidden',
+    backgroundColor: palette.surfaceAlt
+  },
+  thumbBoxActive: {
+    borderColor: palette.brand
+  },
+  thumbImg: {
     width: '100%',
     height: '100%'
   },
@@ -237,40 +356,44 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 8,
     backgroundColor: palette.surfaceAlt,
+    borderRadius: radius.md,
     width: '100%'
   },
   emoji: {
-    fontSize: 56
+    fontSize: 54
   },
   fallbackText: {
     ...type.caption,
-    color: palette.faint
+    color: palette.muted
   },
   body: {
     padding: spacing.lg,
-    gap: spacing.md
+    gap: spacing.lg
   },
   mainCard: {
-    gap: spacing.sm
+    padding: spacing.xl,
+    gap: spacing.md
   },
   title: {
     ...type.h2,
-    fontSize: 18,
-    lineHeight: 25
+    fontSize: 19,
+    lineHeight: 28,
+    letterSpacing: 0.1,
+    marginTop: 2
   },
   metaChipsRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: spacing.xs,
-    marginTop: 2
+    gap: spacing.sm,
+    marginTop: 4
   },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
+    gap: 5,
     backgroundColor: palette.surfaceAlt,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
     borderRadius: radius.pill
   },
   chipSuccess: {
@@ -280,9 +403,38 @@ const styles = StyleSheet.create({
     backgroundColor: palette.dangerSoft
   },
   chipText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     color: palette.inkSoft
+  },
+  perksRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: palette.surface,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: palette.border,
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.sm
+  },
+  perkItem: {
+    flex: 1,
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingHorizontal: 4
+  },
+  perkText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: palette.inkSoft,
+    textAlign: 'center'
+  },
+  perkDivider: {
+    width: 1,
+    height: 28,
+    backgroundColor: palette.border
   },
   shopCard: {
     flexDirection: 'row',
@@ -292,50 +444,78 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: palette.border,
     borderRadius: radius.md,
-    padding: spacing.md
+    padding: spacing.lg
   },
   shopAvatar: {
-    width: 40,
-    height: 40,
+    width: 44,
+    height: 44,
     borderRadius: radius.sm,
     backgroundColor: palette.ink,
     alignItems: 'center',
     justifyContent: 'center'
   },
   shopName: {
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: '800',
     color: palette.ink
   },
   shopSub: {
     ...type.caption,
-    marginTop: 1
+    fontSize: 12,
+    marginTop: 3
   },
   shopAction: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 2
+    gap: 3,
+    backgroundColor: palette.brandSoft,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: radius.pill
   },
   shopActionText: {
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '800',
     color: palette.brand
   },
   descCard: {
-    gap: spacing.sm
+    padding: spacing.xl,
+    gap: spacing.md
+  },
+  descHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing.sm,
+    paddingBottom: spacing.sm,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: palette.border
+  },
+  descTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8
   },
   sectionTitle: {
     ...type.h3,
-    fontSize: 15
+    fontSize: 16
+  },
+  skuBadge: {
+    backgroundColor: palette.surfaceAlt,
+    paddingHorizontal: 9,
+    paddingVertical: 4,
+    borderRadius: 6
+  },
+  skuText: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: palette.muted
   },
   description: {
     ...type.body,
-    lineHeight: 21
-  },
-  sku: {
-    ...type.caption,
-    color: palette.faint,
-    marginTop: 4
+    fontSize: 14.5,
+    lineHeight: 24,
+    color: palette.inkSoft
   },
   buyBar: {
     flexDirection: 'row',
@@ -350,18 +530,18 @@ const styles = StyleSheet.create({
   qtyStepper: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 6,
+    height: 46,
     backgroundColor: palette.surfaceAlt,
-    paddingHorizontal: 8,
-    paddingVertical: 6,
-    borderRadius: radius.pill,
+    paddingHorizontal: 6,
+    borderRadius: radius.md,
     borderWidth: 1,
     borderColor: palette.border
   },
   qtyBtn: {
-    width: 28,
-    height: 28,
-    borderRadius: radius.pill,
+    width: 32,
+    height: 32,
+    borderRadius: radius.sm,
     backgroundColor: palette.surface,
     alignItems: 'center',
     justifyContent: 'center'
@@ -370,7 +550,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '800',
     color: palette.ink,
-    minWidth: 20,
+    minWidth: 22,
     textAlign: 'center'
   },
   outBox: {

@@ -1,9 +1,11 @@
-import { Alert, FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { useState } from 'react'
+import { Alert, FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Ionicons } from '@expo/vector-icons'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { router } from 'expo-router'
 import { cartService } from '../../services/cartService'
+import { resolveImageUri } from '../../utils/image'
 import { PriceText } from '../../components/PriceText'
 import { EmptyView, ErrorView, LoadingView } from '../../components/StateViews'
 import { Card, PrimaryButton } from '../../components/ui'
@@ -24,6 +26,7 @@ export default function CartScreen() {
   const setCartCount = useCartStore((s) => s.setFromCart)
   const resetCartCount = useCartStore((s) => s.reset)
   const queryClient = useQueryClient()
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({})
 
   const cartQuery = useQuery({
     queryKey: ['cart'],
@@ -159,7 +162,20 @@ export default function CartScreen() {
               >
                 {/* Thumbnail */}
                 <View style={styles.thumbWrap}>
-                  <Text style={styles.thumbEmoji}>💻</Text>
+                  {(() => {
+                    const imgUri = resolveImageUri(item.imageEmoji)
+                    if (imgUri && !failedImages[item._id]) {
+                      return (
+                        <Image
+                          source={{ uri: imgUri }}
+                          style={{ width: '100%', height: '100%', borderRadius: radius.sm }}
+                          resizeMode="cover"
+                          onError={() => setFailedImages((prev) => ({ ...prev, [item._id]: true }))}
+                        />
+                      )
+                    }
+                    return <Text style={styles.thumbEmoji}>{item.imageEmoji && !imgUri ? item.imageEmoji : '💻'}</Text>
+                  })()}
                 </View>
 
                 {/* Thông tin sản phẩm */}

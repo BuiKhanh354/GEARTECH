@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
 import { palette, radius, spacing, elevation, type } from '../constants/theme'
+import { resolveImageUri } from '../utils/image'
 import { PriceText } from './PriceText'
 import type { Product } from '../types/api'
 
@@ -12,7 +13,8 @@ import type { Product } from '../types/api'
 // - Đánh giá + tên shop để quét thông tin nhanh
 export function ProductCard({ product, onPress }: { product: Product; onPress: () => void }) {
   const [imgFailed, setImgFailed] = useState(false)
-  const isImage = Boolean(product.imageEmoji && product.imageEmoji.startsWith('http')) && !imgFailed
+  const imgUri = resolveImageUri(product.imageEmoji)
+  const isImage = Boolean(imgUri) && !imgFailed
   const soldOut = product.stock <= 0 || product.status === 'out_of_stock'
   const shopName = product.shopId && typeof product.shopId === 'object' ? product.shopId.name : undefined
 
@@ -25,14 +27,14 @@ export function ProductCard({ product, onPress }: { product: Product; onPress: (
       <View style={styles.imageWrap}>
         {isImage ? (
           <Image
-            source={{ uri: product.imageEmoji }}
+            source={{ uri: imgUri! }}
             style={styles.image}
             resizeMode="cover"
             onError={() => setImgFailed(true)}
           />
         ) : (
           <View style={styles.emojiWrap}>
-            <Text style={styles.emoji}>{product.imageEmoji && !imgFailed ? product.imageEmoji : ''}</Text>
+            {product.imageEmoji && !imgUri ? <Text style={styles.emoji}>{product.imageEmoji}</Text> : null}
             <Ionicons name="image-outline" size={20} color={palette.borderStrong} />
           </View>
         )}
