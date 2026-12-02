@@ -521,7 +521,7 @@ const HomePage: React.FC = () => {
                           variants={itemVariants}
                           whileHover={{ y: -5, scale: 1.02 }}
                           onClick={() => navigate(`/ProductPage?category=${cat.slug}`)}
-                          className="min-w-0 w-full overflow-hidden bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 hover:border-[#ff4655]/60 hover:shadow-[0_0_20px_rgba(255,70,85,0.25)] rounded-xl p-3.5 flex flex-col items-center justify-between text-center cursor-pointer shadow-sm transition-all duration-300 group min-h-[125px]"
+                          className="min-w-0 w-full overflow-hidden bg-white dark:bg-zinc-900/70 hover:shadow-[0_0_20px_rgba(255,70,85,0.2)] rounded-xl p-3.5 flex flex-col items-center justify-between text-center cursor-pointer shadow-sm transition-all duration-300 group min-h-[125px]"
                         >
                           <div className="w-11 h-11 rounded-lg bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700/80 text-[#ff4655] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[#ff4655] group-hover:text-white transition-all shadow-inner">
                             {cat.icon}
@@ -580,9 +580,9 @@ const HomePage: React.FC = () => {
                       {flashProducts.map((prod) => (
                         <motion.div 
                           key={prod._id || prod.id} 
-                          whileHover={{ y: -5, borderColor: 'rgba(255, 70, 85, 0.5)' }}
+                          whileHover={{ y: -5 }}
                           onClick={() => navigate(`/product/${prod._id || prod.id}`)}
-                          className="group bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800/90 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between"
+                          className="group bg-white dark:bg-zinc-900/50 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between"
                         >
                           <div className="h-44 bg-zinc-50 dark:bg-zinc-950 flex items-center justify-center text-4xl relative border-b border-zinc-100 dark:border-zinc-800/80 overflow-hidden">
                             <SafeProductImage src={prod.imageEmoji} gallery={prod.gallery} alt={prod.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
@@ -677,9 +677,9 @@ const HomePage: React.FC = () => {
                       {shelfProducts.map((prod) => (
                         <motion.div 
                           key={prod._id || prod.id} 
-                          whileHover={{ y: -4, borderColor: 'rgba(255, 70, 85, 0.45)' }}
+                          whileHover={{ y: -4 }}
                           onClick={() => navigate(`/product/${prod._id || prod.id}`)}
-                          className="group bg-white dark:bg-zinc-950/80 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between relative"
+                          className="group bg-white dark:bg-zinc-950/80 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between relative"
                         >
                           <div className="h-44 bg-zinc-50 dark:bg-zinc-900/60 flex items-center justify-center text-3xl border-b border-zinc-100 dark:border-zinc-800/80 overflow-hidden relative">
                             <SafeProductImage src={prod.imageEmoji} gallery={prod.gallery} alt={prod.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
@@ -788,9 +788,9 @@ const HomePage: React.FC = () => {
                       {showcaseProducts.map((prod) => (
                         <motion.div 
                           key={prod._id || prod.id} 
-                          whileHover={{ y: -4, borderColor: 'rgba(255, 70, 85, 0.45)' }}
+                          whileHover={{ y: -4 }}
                           onClick={() => navigate(`/product/${prod._id || prod.id}`)}
-                          className="group bg-white dark:bg-zinc-950/80 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between relative"
+                          className="group bg-white dark:bg-zinc-950/80 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between relative"
                         >
                           <div className="h-44 bg-zinc-50 dark:bg-zinc-900/60 flex items-center justify-center text-3xl border-b border-zinc-100 dark:border-zinc-800/80 overflow-hidden relative">
                             <SafeProductImage src={prod.imageEmoji} gallery={prod.gallery} alt={prod.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
@@ -877,9 +877,9 @@ const HomePage: React.FC = () => {
                       {shopList.map((shop) => (
                         <motion.div
                           key={shop._id}
-                          whileHover={{ y: -4, borderColor: 'rgba(255, 70, 85, 0.5)' }}
+                          whileHover={{ y: -4 }}
                           onClick={() => navigate(`/shop/${shop._id || shop.id}`)}
-                          className={`relative overflow-hidden rounded-xl bg-gradient-to-br ${shop.bgClass || 'from-zinc-900 to-black'} p-5 flex flex-col justify-between min-h-[170px] shadow-sm hover:shadow-xl border border-zinc-800 transition-all duration-300 cursor-pointer group text-white`}
+                          className={`relative overflow-hidden rounded-xl bg-gradient-to-br ${shop.bgClass || 'from-zinc-900 to-black'} p-5 flex flex-col justify-between min-h-[170px] shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer group text-white`}
                         >
                           <div className="absolute right-0 bottom-0 text-7xl opacity-5 group-hover:scale-110 transition-transform duration-300 select-none overflow-hidden pointer-events-none">
                             {!isImageUrl(shop.logo) ? (shop.logo || '🏬') : '🏬'}

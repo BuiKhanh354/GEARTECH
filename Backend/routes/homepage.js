@@ -52,7 +52,7 @@ async function getDefaultSections() {
     },
     {
       sectionKey: 'sec_flash_sale',
-      title: 'Giờ vàng chiến đấu // Flash Deals',
+      title: 'Giờ vàng // Flash Deals',
       subtitle: 'Cập nhật giá sốc mỗi 24 giờ với ưu đãi độc quyền',
       type: 'flash_sale',
       status: 'active',
@@ -66,7 +66,7 @@ async function getDefaultSections() {
     },
     {
       sectionKey: 'sec_pc_gaming',
-      title: 'PC Gaming & Workstation Chiến Hạm',
+      title: 'PC Gaming & Workstation Cao Cấp',
       subtitle: 'Cấu hình thi đấu tối tân, tản nhiệt hiệu năng cao sẵn sàng cho mọi tựa game AAA',
       type: 'category_products',
       status: 'active',
