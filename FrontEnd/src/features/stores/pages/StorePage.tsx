@@ -348,17 +348,17 @@ export default function StorePage() {
           )}
 
           {/* Become a Partner Callout Card */}
-          <div className="bg-gradient-to-br from-zinc-900 to-black border border-zinc-800 rounded-2xl p-6 text-white space-y-3 shadow-xl">
+          <div className="bg-white dark:bg-gradient-to-br dark:from-zinc-900 dark:to-black border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 text-zinc-900 dark:text-white space-y-3 shadow-sm dark:shadow-xl">
             <div className="flex items-center gap-2">
               <span className="text-[#ff4655] font-black text-sm">✦</span>
               <h4 className="text-xs font-black uppercase tracking-wider">HỢP TÁC KINH DOANH CÙNG GEARTECH</h4>
             </div>
-            <p className="text-xs text-zinc-400 leading-relaxed">
+            <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
               Bạn là nhà phân phối, cửa hàng máy tính hoặc đại lý gaming gear? Tiếp cận hơn 150.000 khách hàng tiềm năng ngay hôm nay.
             </p>
             <Link
               to="/profile?tab=shop"
-              className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-[#ff4655] hover:text-white uppercase tracking-wider transition-colors pt-1"
+              className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-[#ff4655] hover:text-zinc-900 dark:hover:text-white uppercase tracking-wider transition-colors pt-1"
             >
               ĐĂNG KÝ MỞ GIAN HÀNG NGAY <ArrowUpRight size={11} weight="bold" />
             </Link>
