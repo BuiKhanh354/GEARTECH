@@ -153,15 +153,15 @@ export default function ProfilePage({ initialRole }: ProfilePageProps) {
             }
           }
         } catch {
-          // Token không hợp lệ hoặc hết hạn
+          // Token không hợp lệ hoặc hết hạn -> xóa phiên và chuyển hướng đăng nhập
+          logout()
+          navigate(`/login?redirect=${encodeURIComponent(`${location.pathname}${location.search}`)}`, { replace: true })
         }
       }
       fetchProfile()
     } else {
-      // Nếu chưa đăng nhập mà vào admin hoặc shop
-      if (requiredRole === 'admin' || requiredRole === 'shop') {
-        navigate('/login')
-      }
+      // Bắt buộc đăng nhập cho mọi trang profile / orders / settings / shop / admin
+      navigate(`/login?redirect=${encodeURIComponent(`${location.pathname}${location.search}`)}`, { replace: true })
     }
   }, [token])
 
@@ -189,6 +189,10 @@ export default function ProfilePage({ initialRole }: ProfilePageProps) {
   // ==========================================
   // KIỂM TRA PHÂN QUYỀN TRUY CẬP (ACCESS CONTROL)
   // ==========================================
+  if (!token || !currentUser) {
+    return null
+  }
+
   if (requiredRole === 'admin' && !isAdmin) {
     return (
       <div className="w-full min-h-[70vh] flex flex-col items-center justify-center p-8 text-center space-y-5 bg-zinc-50 dark:bg-zinc-950">

@@ -27,7 +27,6 @@ Thumbs.db
 
 # Documentation & Backups
 Documentation/
-gear_tech_mongo_backup/
 
 # Root documents & spreadsheets
 /*.xlsx

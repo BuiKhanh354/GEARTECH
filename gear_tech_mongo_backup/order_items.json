@@ -1,0 +1,1151 @@
+[
+  {
+    "_id": {
+      "$oid": "6ac11fa82de58adcc60f3c72"
+    },
+    "order_id": {
+      "$oid": "000000000000000000000008"
+    },
+    "product_id": {
+      "$oid": "000000000000000000000005"
+    },
+    "product_name": "ASUS GeForce RTX Gaming",
+    "sku": "GPU-ASUS-001",
+    "quantity": {
+      "$numberInt": "2"
+    },
+    "unit_price": {
+      "$numberDecimal": "15990000"
+    },
+    "subtotal": {
+      "$numberDecimal": "31980000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1790985600000"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad6dd45a4dbee2dfc1aefee"
+    },
+    "order_id": {
+      "$oid": "6ad6dd45a4dbee2dfc1aefec"
+    },
+    "product_id": {
+      "$oid": "6ad6db5663ee301d7a3c8c73"
+    },
+    "shop_id": {
+      "$oid": "6ad6db5663ee301d7a3c8c6e"
+    },
+    "product_name": "Chuột Không Dây Gaming 1792465750949",
+    "sku": "MOUSE-1792465750949",
+    "quantity": {
+      "$numberInt": "2"
+    },
+    "unit_price": {
+      "$numberDecimal": "2000000"
+    },
+    "subtotal": {
+      "$numberDecimal": "4000000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1792466245822"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6adc993b9813e60615ce5296"
+    },
+    "order_id": {
+      "$oid": "6adc993b9813e60615ce5294"
+    },
+    "product_id": {
+      "$oid": "6ad750f5c53fd0e9dc938837"
+    },
+    "shop_id": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "product_name": "ROG Swift OLED PG34WCDN",
+    "sku": "GT-MVGLR6C8",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "38990000"
+    },
+    "subtotal": {
+      "$numberDecimal": "38990000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1792842043229"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6adca2f39813e60615ce5378"
+    },
+    "order_id": {
+      "$oid": "6adca2f39813e60615ce5376"
+    },
+    "product_id": {
+      "$oid": "6adca1e89813e60615ce531a"
+    },
+    "shop_id": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "product_name": "TUF GAMING VG259Q",
+    "sku": "GT-MVMD6OEE",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "75000000"
+    },
+    "subtotal": {
+      "$numberDecimal": "75000000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1792844531247"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6adcb22518d7b415e2ab4829"
+    },
+    "order_id": {
+      "$oid": "6adcb22518d7b415e2ab4827"
+    },
+    "product_id": {
+      "$oid": "6ad6d2fe29c60e9f2f62c532"
+    },
+    "shop_id": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "product_name": "Bàn Phím Gaming ROG Azoth Extreme 1792463614354",
+    "sku": "GT-MVG2K0IA",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "12990000"
+    },
+    "subtotal": {
+      "$numberDecimal": "12990000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1792848421185"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ade0fa9527d955568620a22"
+    },
+    "order_id": {
+      "$oid": "6ade0fa9527d955568620a20"
+    },
+    "product_id": {
+      "$oid": "6ad637d76ed58eb4b05e5d81"
+    },
+    "shop_id": {
+      "$oid": "6ad637d76ed58eb4b05e5d80"
+    },
+    "product_name": "Block Nước GPU RTX 4090 Custom Edition",
+    "sku": "",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "4500000"
+    },
+    "subtotal": {
+      "$numberDecimal": "4500000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1792937897587"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ade0fa9527d955568620a28"
+    },
+    "order_id": {
+      "$oid": "6ade0fa9527d955568620a26"
+    },
+    "product_id": {
+      "$oid": "6ad637d76ed58eb4b05e5d81"
+    },
+    "shop_id": {
+      "$oid": "6ad637d76ed58eb4b05e5d80"
+    },
+    "product_name": "Block Nước GPU RTX 4090 Custom Edition",
+    "sku": "",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "4500000"
+    },
+    "subtotal": {
+      "$numberDecimal": "4500000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1792937897677"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ade0fa9527d955568620a2e"
+    },
+    "order_id": {
+      "$oid": "6ade0fa9527d955568620a2c"
+    },
+    "product_id": {
+      "$oid": "6ad637d76ed58eb4b05e5d81"
+    },
+    "shop_id": {
+      "$oid": "6ad637d76ed58eb4b05e5d80"
+    },
+    "product_name": "Block Nước GPU RTX 4090 Custom Edition",
+    "sku": "",
+    "quantity": {
+      "$numberInt": "2"
+    },
+    "unit_price": {
+      "$numberDecimal": "4500000"
+    },
+    "subtotal": {
+      "$numberDecimal": "9000000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1792937897714"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ade0fdc527d955568620a92"
+    },
+    "order_id": {
+      "$oid": "6ade0fdc527d955568620a90"
+    },
+    "product_id": {
+      "$oid": "6ad637d76ed58eb4b05e5d81"
+    },
+    "shop_id": {
+      "$oid": "6ad637d76ed58eb4b05e5d80"
+    },
+    "product_name": "Block Nước GPU RTX 4090 Custom Edition",
+    "sku": "GT-MVNWXJWG",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "4500000"
+    },
+    "subtotal": {
+      "$numberDecimal": "4500000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1792937948901"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ade0fdc527d955568620a98"
+    },
+    "order_id": {
+      "$oid": "6ade0fdc527d955568620a96"
+    },
+    "product_id": {
+      "$oid": "6ad637d76ed58eb4b05e5d81"
+    },
+    "shop_id": {
+      "$oid": "6ad637d76ed58eb4b05e5d80"
+    },
+    "product_name": "Block Nước GPU RTX 4090 Custom Edition",
+    "sku": "GT-MVNWXJWG",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "4500000"
+    },
+    "subtotal": {
+      "$numberDecimal": "4500000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1792937948927"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ade0fdc527d955568620a9e"
+    },
+    "order_id": {
+      "$oid": "6ade0fdc527d955568620a9c"
+    },
+    "product_id": {
+      "$oid": "6ad637d76ed58eb4b05e5d81"
+    },
+    "shop_id": {
+      "$oid": "6ad637d76ed58eb4b05e5d80"
+    },
+    "product_name": "Block Nước GPU RTX 4090 Custom Edition",
+    "sku": "GT-MVNWXJWG",
+    "quantity": {
+      "$numberInt": "2"
+    },
+    "unit_price": {
+      "$numberDecimal": "4500000"
+    },
+    "subtotal": {
+      "$numberDecimal": "9000000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1792937948965"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ade32c326f0498fc495aba2"
+    },
+    "order_id": {
+      "$oid": "6ade32c326f0498fc495aba0"
+    },
+    "product_id": {
+      "$oid": "6ade07f091ec1df1b8447c77"
+    },
+    "shop_id": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "product_name": "Laptop Acer Predator Helios 16 Intel Core i7-14700HX / RTX 4070 8GB / 16GB DDR5",
+    "sku": "GT-MVNVR6J3",
+    "quantity": {
+      "$numberInt": "3"
+    },
+    "unit_price": {
+      "$numberDecimal": "49990000"
+    },
+    "subtotal": {
+      "$numberDecimal": "149970000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1792946883595"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6adf58c7327c42c190737eb1"
+    },
+    "order_id": {
+      "$oid": "6adf58c7327c42c190737eaf"
+    },
+    "product_id": {
+      "$oid": "6adca1e89813e60615ce531a"
+    },
+    "shop_id": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "product_name": "TUF GAMING VG259Q",
+    "sku": "GT-MVMD6OEE",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "75000000"
+    },
+    "subtotal": {
+      "$numberDecimal": "75000000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1793022151157"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6adf6c3a57d8233ae7a0a665"
+    },
+    "order_id": {
+      "$oid": "6adf6c3a57d8233ae7a0a663"
+    },
+    "product_id": {
+      "$oid": "6adf6c3a4c331b65526da0f5"
+    },
+    "shop_id": {
+      "$oid": "6adf6c3a4c331b65526da0f0"
+    },
+    "product_name": "Chuột Gaming GHN Test",
+    "sku": "GT-MVPE244Z",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "450000"
+    },
+    "subtotal": {
+      "$numberDecimal": "450000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1793027130675"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6adf6d5257d8233ae7a0a676"
+    },
+    "order_id": {
+      "$oid": "6adf6d5257d8233ae7a0a674"
+    },
+    "product_id": {
+      "$oid": "6adf6c3a4c331b65526da0f5"
+    },
+    "shop_id": {
+      "$oid": "6adf6c3a4c331b65526da0f0"
+    },
+    "product_name": "Chuột Gaming GHN Test",
+    "sku": "GT-MVPE244Z",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "450000"
+    },
+    "subtotal": {
+      "$numberDecimal": "450000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1793027410988"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6adf71c648325a916cc718de"
+    },
+    "order_id": {
+      "$oid": "6adf71c648325a916cc718dc"
+    },
+    "product_id": {
+      "$oid": "6adf6c3a4c331b65526da0f5"
+    },
+    "shop_id": {
+      "$oid": "6adf6c3a4c331b65526da0f0"
+    },
+    "product_name": "Chuột Gaming GHN Test",
+    "sku": "GT-MVPE244Z",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "450000"
+    },
+    "subtotal": {
+      "$numberDecimal": "450000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1793028550582"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6adf71f21de925349aa4d163"
+    },
+    "order_id": {
+      "$oid": "6adf71f21de925349aa4d161"
+    },
+    "product_id": {
+      "$oid": "6adf6c3a4c331b65526da0f5"
+    },
+    "shop_id": {
+      "$oid": "6adf6c3a4c331b65526da0f0"
+    },
+    "product_name": "Chuột Gaming GHN Test",
+    "sku": "GT-MVPE244Z",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "450000"
+    },
+    "subtotal": {
+      "$numberDecimal": "450000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1793028594470"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6adf76d31254ad14b91b5355"
+    },
+    "order_id": {
+      "$oid": "6adf76d31254ad14b91b5353"
+    },
+    "product_id": {
+      "$oid": "6ad74a47c53fd0e9dc938824"
+    },
+    "shop_id": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "product_name": "Màn hình ASUS ProArt",
+    "sku": "GT-MVGKQJ7V",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "1500000"
+    },
+    "subtotal": {
+      "$numberDecimal": "1500000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1793029843390"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae8b4aecfd3a4c0abd999c8"
+    },
+    "order_id": {
+      "$oid": "6ae8b4aecfd3a4c0abd999c6"
+    },
+    "product_id": {
+      "$oid": "6ad6d2fe29c60e9f2f62c532"
+    },
+    "shop_id": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "product_name": "Bàn Phím Gaming ROG Azoth Extreme 1792463614354",
+    "sku": "GT-MVG2K0IA",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "12990000"
+    },
+    "subtotal": {
+      "$numberDecimal": "12990000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1793635502500"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae8b622cfd3a4c0abd99a00"
+    },
+    "order_id": {
+      "$oid": "6ae8b622cfd3a4c0abd999fe"
+    },
+    "product_id": {
+      "$oid": "6ad6d2fe29c60e9f2f62c532"
+    },
+    "shop_id": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "product_name": "Bàn Phím Gaming ROG Azoth Extreme 1792463614354",
+    "sku": "GT-MVG2K0IA",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "12990000"
+    },
+    "subtotal": {
+      "$numberDecimal": "12990000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1793635874087"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae8b719ceade107328dc837"
+    },
+    "order_id": {
+      "$oid": "6ae8b719ceade107328dc835"
+    },
+    "product_id": {
+      "$oid": "6ad74a47c53fd0e9dc938824"
+    },
+    "shop_id": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "product_name": "Màn hình ASUS ProArt",
+    "sku": "GT-MVGKQJ7V",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "1500000"
+    },
+    "subtotal": {
+      "$numberDecimal": "1500000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1793636121761"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae8b772ceade107328dc8b7"
+    },
+    "order_id": {
+      "$oid": "6ae8b772ceade107328dc8b5"
+    },
+    "product_id": {
+      "$oid": "6ad750f5c53fd0e9dc938837"
+    },
+    "shop_id": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "product_name": "ROG Swift OLED PG34WCDN",
+    "sku": "GT-MVGLR6C8",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "38990000"
+    },
+    "subtotal": {
+      "$numberDecimal": "38990000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1793636210027"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af497537328a5ea5f8f1e84"
+    },
+    "order_id": {
+      "$oid": "6af497537328a5ea5f8f1e80"
+    },
+    "product_id": {
+      "$oid": "6ade07f091ec1df1b8447c75"
+    },
+    "shop_id": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "product_name": "MacBook Pro 16 inch M3 Max (16 CPU / 40 GPU / 48GB Unified Memory / 1TB SSD)",
+    "sku": "GT-MVNVR6J3",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "99990000"
+    },
+    "subtotal": {
+      "$numberDecimal": "99990000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1794414419942"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af497537328a5ea5f8f1e85"
+    },
+    "order_id": {
+      "$oid": "6af497537328a5ea5f8f1e80"
+    },
+    "product_id": {
+      "$oid": "6ade07f091ec1df1b8447c77"
+    },
+    "shop_id": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "product_name": "Laptop Acer Predator Helios 16 Intel Core i7-14700HX / RTX 4070 8GB / 16GB DDR5",
+    "sku": "GT-MVNVR6J3",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "49990000"
+    },
+    "subtotal": {
+      "$numberDecimal": "49990000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1794414419993"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af497537328a5ea5f8f1e86"
+    },
+    "order_id": {
+      "$oid": "6af497537328a5ea5f8f1e80"
+    },
+    "product_id": {
+      "$oid": "6ae8bb466fee009710ce2b28"
+    },
+    "shop_id": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "product_name": "Chuột Không Dây Logitech G Pro X Superlight 2 Lightspeed",
+    "sku": "GT-MVZH9TJZ",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "3490000"
+    },
+    "subtotal": {
+      "$numberDecimal": "3490000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1794414419996"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af497b47328a5ea5f8f389f"
+    },
+    "order_id": {
+      "$oid": "6af497b47328a5ea5f8f389d"
+    },
+    "product_id": {
+      "$oid": "6adca1e89813e60615ce531a"
+    },
+    "shop_id": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "product_name": "TUF GAMING VG259Q",
+    "sku": "GT-MVMD6OEE",
+    "quantity": {
+      "$numberInt": "2"
+    },
+    "unit_price": {
+      "$numberDecimal": "75000000"
+    },
+    "subtotal": {
+      "$numberDecimal": "150000000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1794414516242"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0fde61ab28ed9da9174007"
+    },
+    "order_id": {
+      "$oid": "6b0fde61ab28ed9da9174000"
+    },
+    "product_id": {
+      "$oid": "6ade07f091ec1df1b8447c75"
+    },
+    "shop_id": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "product_name": "MacBook Pro 16 inch M3 Max (16 CPU / 40 GPU / 48GB Unified Memory / 1TB SSD)",
+    "sku": "GT-MVNVR6J3",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "99990000"
+    },
+    "subtotal": {
+      "$numberDecimal": "99990000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1796202081497"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0fdeaaab28ed9da9177f8a"
+    },
+    "order_id": {
+      "$oid": "6b0fdeaaab28ed9da9177f88"
+    },
+    "product_id": {
+      "$oid": "6ade07f091ec1df1b8447c75"
+    },
+    "shop_id": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "product_name": "MacBook Pro 16 inch M3 Max (16 CPU / 40 GPU / 48GB Unified Memory / 1TB SSD)",
+    "sku": "GT-MVNVR6J3",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "99990000"
+    },
+    "subtotal": {
+      "$numberDecimal": "99990000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1796202154692"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0fdfe4ab28ed9da917a51c"
+    },
+    "order_id": {
+      "$oid": "6b0fdfe4ab28ed9da917a519"
+    },
+    "product_id": {
+      "$oid": "6adca1e89813e60615ce531a"
+    },
+    "shop_id": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "product_name": "TUF GAMING VG259Q",
+    "sku": "GT-MVMD6OEE",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "75000000"
+    },
+    "subtotal": {
+      "$numberDecimal": "75000000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1796202468075"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0fdffcab28ed9da917ba12"
+    },
+    "order_id": {
+      "$oid": "6b0fdffcab28ed9da917ba10"
+    },
+    "product_id": {
+      "$oid": "6ad750f5c53fd0e9dc938837"
+    },
+    "shop_id": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "product_name": "ROG Swift OLED PG34WCDN",
+    "sku": "GT-MVGLR6C8",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "38990000"
+    },
+    "subtotal": {
+      "$numberDecimal": "38990000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1796202492687"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0fe048ab28ed9da917dba8"
+    },
+    "order_id": {
+      "$oid": "6b0fe048ab28ed9da917dba6"
+    },
+    "product_id": {
+      "$oid": "6ad6d2fe29c60e9f2f62c532"
+    },
+    "shop_id": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "product_name": "Bàn Phím Gaming ROG Azoth Extreme 1792463614354",
+    "sku": "GT-MVG2K0IA",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "12990000"
+    },
+    "subtotal": {
+      "$numberDecimal": "12990000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1796202568634"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0fe266b9ca794d5ae6c30e"
+    },
+    "order_id": {
+      "$oid": "6b0fe266b9ca794d5ae6c30b"
+    },
+    "product_id": {
+      "$oid": "6ad6d2fe29c60e9f2f62c532"
+    },
+    "shop_id": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "product_name": "Bàn Phím Gaming ROG Azoth Extreme 1792463614354",
+    "sku": "GT-MVG2K0IA",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "12990000"
+    },
+    "subtotal": {
+      "$numberDecimal": "12990000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1796203110521"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0fe2dbd588df08deb76f71"
+    },
+    "order_id": {
+      "$oid": "6b0fe2dbd588df08deb76f6f"
+    },
+    "product_id": {
+      "$oid": "6ad750f5c53fd0e9dc938837"
+    },
+    "shop_id": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "product_name": "ROG Swift OLED PG34WCDN",
+    "sku": "GT-MVGLR6C8",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "38990000"
+    },
+    "subtotal": {
+      "$numberDecimal": "38990000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1796203227026"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0fe4534810533ae1abb932"
+    },
+    "order_id": {
+      "$oid": "6b0fe4534810533ae1abb92f"
+    },
+    "product_id": {
+      "$oid": "6adca1e89813e60615ce531a"
+    },
+    "shop_id": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "product_name": "TUF GAMING VG259Q",
+    "sku": "GT-MVMD6OEE",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "75000000"
+    },
+    "subtotal": {
+      "$numberDecimal": "75000000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1796203603666"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0fe4534810533ae1abb934"
+    },
+    "order_id": {
+      "$oid": "6b0fe4534810533ae1abb92f"
+    },
+    "product_id": {
+      "$oid": "6aeb06f982490f5144a61370"
+    },
+    "shop_id": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "product_name": "PC TTG AMD GAMING RYZEN 7 9800X3D - RTX 5070 Ti 16GB OC (Cấu hình gốc)",
+    "sku": "GT-MW1YUI5X",
+    "quantity": {
+      "$numberInt": "1"
+    },
+    "unit_price": {
+      "$numberDecimal": "71980000"
+    },
+    "subtotal": {
+      "$numberDecimal": "71980000"
+    },
+    "created_at": {
+      "$date": {
+        "$numberLong": "1796203603669"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  }
+]

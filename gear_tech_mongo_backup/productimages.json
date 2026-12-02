@@ -1,0 +1,1250 @@
+[
+  {
+    "_id": {
+      "$oid": "6ad6d2fef1afb591c8fa3023"
+    },
+    "productId": {
+      "$oid": "6ad6d2fe29c60e9f2f62c532"
+    },
+    "imageUrl": "https://geartech.vn/images/azoth-side.jpg",
+    "isPrimary": false,
+    "sortOrder": {
+      "$numberInt": "0"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792463614510"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792489544159"
+      }
+    },
+    "image_url": "https://geartech.vn/images/azoth-side.jpg",
+    "is_primary": true,
+    "product_id": {
+      "$oid": "6ad6d2fe29c60e9f2f62c532"
+    },
+    "sort_order": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad6d2fef1afb591c8fa3024"
+    },
+    "productId": {
+      "$oid": "6ad6d2fe29c60e9f2f62c532"
+    },
+    "imageUrl": "https://geartech.vn/images/azoth-oled.jpg",
+    "isPrimary": true,
+    "sortOrder": {
+      "$numberInt": "1"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792463614510"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792489544160"
+      }
+    },
+    "image_url": "https://geartech.vn/images/azoth-oled.jpg",
+    "is_primary": true,
+    "product_id": {
+      "$oid": "6ad6d2fe29c60e9f2f62c532"
+    },
+    "sort_order": {
+      "$numberInt": "1"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad6d2fef1afb591c8fa3025"
+    },
+    "productId": {
+      "$oid": "6ad6d2fe29c60e9f2f62c532"
+    },
+    "imageUrl": "https://geartech.vn/images/azoth-box.jpg",
+    "isPrimary": false,
+    "sortOrder": {
+      "$numberInt": "2"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792463614510"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792489544159"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad74c5cc53fd0e9dc938826"
+    },
+    "productId": {
+      "$oid": "6ad74a47c53fd0e9dc938824"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/product-1792494684595-617650336.webp",
+    "isPrimary": false,
+    "sortOrder": {
+      "$numberInt": "1"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792494684605"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792494696048"
+      }
+    },
+    "image_url": "http://localhost:5000/uploads/products/product-1792494684595-617650336.webp",
+    "is_primary": true,
+    "product_id": {
+      "$oid": "6ad74a47c53fd0e9dc938824"
+    },
+    "sort_order": {
+      "$numberInt": "1"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad74c5cc53fd0e9dc938827"
+    },
+    "productId": {
+      "$oid": "6ad74a47c53fd0e9dc938824"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/product-1792494684595-423938267.webp",
+    "isPrimary": false,
+    "sortOrder": {
+      "$numberInt": "2"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792494684605"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792494696048"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad74c5cc53fd0e9dc938828"
+    },
+    "productId": {
+      "$oid": "6ad74a47c53fd0e9dc938824"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/product-1792494684596-254563534.webp",
+    "isPrimary": false,
+    "sortOrder": {
+      "$numberInt": "3"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792494684605"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792494696048"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad74c5cc53fd0e9dc938829"
+    },
+    "productId": {
+      "$oid": "6ad74a47c53fd0e9dc938824"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/product-1792494684596-726687502.webp",
+    "isPrimary": false,
+    "sortOrder": {
+      "$numberInt": "4"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792494684605"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792494696048"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad74c5cc53fd0e9dc93882a"
+    },
+    "productId": {
+      "$oid": "6ad74a47c53fd0e9dc938824"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/product-1792494684596-126067145.webp",
+    "isPrimary": false,
+    "sortOrder": {
+      "$numberInt": "5"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792494684605"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792494696048"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad74c62c53fd0e9dc93882b"
+    },
+    "productId": {
+      "$oid": "6ad74a47c53fd0e9dc938824"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/product-1792494690671-775416417.webp",
+    "isPrimary": true,
+    "sortOrder": {
+      "$numberInt": "5"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792494690681"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792494696053"
+      }
+    },
+    "image_url": "http://localhost:5000/uploads/products/product-1792494690671-775416417.webp",
+    "is_primary": true,
+    "product_id": {
+      "$oid": "6ad74a47c53fd0e9dc938824"
+    },
+    "sort_order": {
+      "$numberInt": "5"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad75107c53fd0e9dc938838"
+    },
+    "productId": {
+      "$oid": "6ad750f5c53fd0e9dc938837"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/product-1792495796427-971742525.jpg",
+    "isPrimary": true,
+    "sortOrder": {
+      "$numberInt": "0"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792495879294"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792495879294"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad75107c53fd0e9dc938839"
+    },
+    "productId": {
+      "$oid": "6ad750f5c53fd0e9dc938837"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/product-1792495796427-531540240.jpg",
+    "isPrimary": false,
+    "sortOrder": {
+      "$numberInt": "1"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792495879294"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792495879294"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad75107c53fd0e9dc93883a"
+    },
+    "productId": {
+      "$oid": "6ad750f5c53fd0e9dc938837"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/product-1792495796428-777679648.jpg",
+    "isPrimary": false,
+    "sortOrder": {
+      "$numberInt": "2"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792495879294"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792495879294"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6adca21d9813e60615ce5322"
+    },
+    "productId": {
+      "$oid": "6adca1e89813e60615ce531a"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/product-1792844201796-48482336.png",
+    "isPrimary": true,
+    "sortOrder": {
+      "$numberInt": "0"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792844317548"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792844317548"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6adca21d9813e60615ce5323"
+    },
+    "productId": {
+      "$oid": "6adca1e89813e60615ce531a"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/product-1792844201799-65048688.png",
+    "isPrimary": false,
+    "sortOrder": {
+      "$numberInt": "1"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792844317549"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792844317549"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6adca21d9813e60615ce5324"
+    },
+    "productId": {
+      "$oid": "6adca1e89813e60615ce531a"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/product-1792844201801-776003701.png",
+    "isPrimary": false,
+    "sortOrder": {
+      "$numberInt": "2"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792844317549"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792844317549"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6adca21d9813e60615ce5325"
+    },
+    "productId": {
+      "$oid": "6adca1e89813e60615ce531a"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/product-1792844201802-143767828.png",
+    "isPrimary": false,
+    "sortOrder": {
+      "$numberInt": "3"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792844317549"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792844317549"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae8abdcf0e5bf513ab57cac"
+    },
+    "productId": {
+      "$oid": "6ae8abc3f0e5bf513ab57c6f"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/product-1793633187130-176358787.webp",
+    "isPrimary": true,
+    "sortOrder": {
+      "$numberInt": "0"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793633244164"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793633244164"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae8abdcf0e5bf513ab57cad"
+    },
+    "productId": {
+      "$oid": "6ae8abc3f0e5bf513ab57c6f"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/product-1793633187130-39115139.webp",
+    "isPrimary": false,
+    "sortOrder": {
+      "$numberInt": "1"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793633244164"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793633244164"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae8abdcf0e5bf513ab57cae"
+    },
+    "productId": {
+      "$oid": "6ae8abc3f0e5bf513ab57c6f"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/product-1793633187130-640933098.webp",
+    "isPrimary": false,
+    "sortOrder": {
+      "$numberInt": "2"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793633244165"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793633244165"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae9c7b91cce17449433a57b"
+    },
+    "productId": {
+      "$oid": "6ae8bb466fee009710ce2b2f"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/products-1793705913597-210743625.jpg",
+    "isPrimary": true,
+    "sortOrder": {
+      "$numberInt": "1"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793705913610"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793705916189"
+      }
+    },
+    "image_url": "http://localhost:5000/uploads/products/products-1793705913597-210743625.jpg",
+    "is_primary": true,
+    "product_id": {
+      "$oid": "6ae8bb466fee009710ce2b2f"
+    },
+    "sort_order": {
+      "$numberInt": "1"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae9c7b91cce17449433a57c"
+    },
+    "productId": {
+      "$oid": "6ae8bb466fee009710ce2b2f"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/products-1793705913598-208857322.jpg",
+    "isPrimary": false,
+    "sortOrder": {
+      "$numberInt": "2"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793705913610"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793705913610"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae9c7b91cce17449433a57d"
+    },
+    "productId": {
+      "$oid": "6ae8bb466fee009710ce2b2f"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/products-1793705913599-731635062.jpg",
+    "isPrimary": false,
+    "sortOrder": {
+      "$numberInt": "3"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793705913610"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793705913610"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae9c7ec1cce17449433a682"
+    },
+    "productId": {
+      "$oid": "6ae8bb466fee009710ce2b2e"
+    },
+    "imageUrl": "https://product.hstatic.net/200000837185/product/cong-samsung-odyssey-oled-g9-ls49cg934sexxv-dqhd-49inch-240hz-gaming-6_7f907e40979346449dd973cc3881e5a9_master.png",
+    "isPrimary": true,
+    "sortOrder": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793705964279"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793705964279"
+      }
+    },
+    "image_url": "https://product.hstatic.net/200000837185/product/cong-samsung-odyssey-oled-g9-ls49cg934sexxv-dqhd-49inch-240hz-gaming-6_7f907e40979346449dd973cc3881e5a9_master.png",
+    "is_primary": true,
+    "sort_order": {
+      "$numberInt": "0"
+    },
+    "product_id": {
+      "$oid": "6ae8bb466fee009710ce2b2e"
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae9c8751cce17449433a9a8"
+    },
+    "productId": {
+      "$oid": "6ae8bb466fee009710ce2b2d"
+    },
+    "imageUrl": "https://lh3.googleusercontent.com/IGQ9jS1jnkUatPfacJZushnUrFKcRfM38BLO9YVYJlZV7JbUm31WW7Kc4kgioTAUJJiBu8u4uDEJzlw0M1zs6lyvKgsT56E=rw",
+    "isPrimary": true,
+    "sortOrder": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793706101035"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793706101035"
+      }
+    },
+    "image_url": "https://lh3.googleusercontent.com/IGQ9jS1jnkUatPfacJZushnUrFKcRfM38BLO9YVYJlZV7JbUm31WW7Kc4kgioTAUJJiBu8u4uDEJzlw0M1zs6lyvKgsT56E=rw",
+    "is_primary": true,
+    "sort_order": {
+      "$numberInt": "0"
+    },
+    "product_id": {
+      "$oid": "6ae8bb466fee009710ce2b2d"
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae9c8ab1cce17449433ab25"
+    },
+    "productId": {
+      "$oid": "6ae8bb466fee009710ce2b2c"
+    },
+    "imageUrl": "https://d1ncau8tqf99kp.cloudfront.net/converted/118330_original_local_1200x1050_v3_converted.webp",
+    "isPrimary": true,
+    "sortOrder": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793706155272"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793706155272"
+      }
+    },
+    "image_url": "https://d1ncau8tqf99kp.cloudfront.net/converted/118330_original_local_1200x1050_v3_converted.webp",
+    "is_primary": true,
+    "sort_order": {
+      "$numberInt": "0"
+    },
+    "product_id": {
+      "$oid": "6ae8bb466fee009710ce2b2c"
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae9c8e61cce17449433ac9a"
+    },
+    "productId": {
+      "$oid": "6ae8bb466fee009710ce2b2b"
+    },
+    "imageUrl": "https://anphat.com.vn/media/product/46184_t___n_nhi___t_n_____c_corsair_icue_link_h150i_rgb__cw_9061003_ww____2_.jpg",
+    "isPrimary": true,
+    "sortOrder": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793706214408"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793706214408"
+      }
+    },
+    "image_url": "https://anphat.com.vn/media/product/46184_t___n_nhi___t_n_____c_corsair_icue_link_h150i_rgb__cw_9061003_ww____2_.jpg",
+    "is_primary": true,
+    "sort_order": {
+      "$numberInt": "0"
+    },
+    "product_id": {
+      "$oid": "6ae8bb466fee009710ce2b2b"
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae9c9131cce17449433ae0f"
+    },
+    "productId": {
+      "$oid": "6ae8bb466fee009710ce2b2a"
+    },
+    "imageUrl": "https://phongvu.vn/nguon-may-tinh-psu-corsair-rm1000x-shift-80-plus-gold-full-modul-cp-9020253-na--s230302800",
+    "isPrimary": true,
+    "sortOrder": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793706259395"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793706259395"
+      }
+    },
+    "image_url": "https://phongvu.vn/nguon-may-tinh-psu-corsair-rm1000x-shift-80-plus-gold-full-modul-cp-9020253-na--s230302800",
+    "is_primary": true,
+    "sort_order": {
+      "$numberInt": "0"
+    },
+    "product_id": {
+      "$oid": "6ae8bb466fee009710ce2b2a"
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae9c9751cce17449433afa2"
+    },
+    "productId": {
+      "$oid": "6ae8bb466fee009710ce2b29"
+    },
+    "imageUrl": "https://product.hstatic.net/200000637319/product/g915-x-tkl-wireless-keyboard-gallery-1-us_bc155e05697044c48527879d8d62dc09_master.png",
+    "isPrimary": true,
+    "sortOrder": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793706357283"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793706357283"
+      }
+    },
+    "image_url": "https://product.hstatic.net/200000637319/product/g915-x-tkl-wireless-keyboard-gallery-1-us_bc155e05697044c48527879d8d62dc09_master.png",
+    "is_primary": true,
+    "sort_order": {
+      "$numberInt": "0"
+    },
+    "product_id": {
+      "$oid": "6ae8bb466fee009710ce2b29"
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae9cd7be47f7ae4e2ab854b"
+    },
+    "productId": {
+      "$oid": "6ade07f091ec1df1b8447c77"
+    },
+    "imageUrl": "https://imgs.search.brave.com/RDYEHECGuVn4oyBMgo3cTmRx6UubJhnsqeb4rQBDYkM/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMtbmEuc3NsLWlt/YWdlcy1hbWF6b24u/Y29tL2ltYWdlcy9J/LzYxYnNPeUIxV0pM/LmpwZw",
+    "isPrimary": true,
+    "sortOrder": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793707387999"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793707387999"
+      }
+    },
+    "image_url": "https://imgs.search.brave.com/RDYEHECGuVn4oyBMgo3cTmRx6UubJhnsqeb4rQBDYkM/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMtbmEuc3NsLWlt/YWdlcy1hbWF6b24u/Y29tL2ltYWdlcy9J/LzYxYnNPeUIxV0pM/LmpwZw",
+    "is_primary": true,
+    "sort_order": {
+      "$numberInt": "0"
+    },
+    "product_id": {
+      "$oid": "6ade07f091ec1df1b8447c77"
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6aeafea7ce726bb10ee598d8"
+    },
+    "productId": {
+      "$oid": "6ae8bb466fee009710ce2b26"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/products-1793785511189-983888992.webp",
+    "isPrimary": false,
+    "sortOrder": {
+      "$numberInt": "0"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793785511201"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793785511201"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6aeafea7ce726bb10ee598d9"
+    },
+    "productId": {
+      "$oid": "6ae8bb466fee009710ce2b26"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/products-1793785511189-502693695.webp",
+    "isPrimary": false,
+    "sortOrder": {
+      "$numberInt": "1"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793785511201"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793785511201"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6aeafea7ce726bb10ee598da"
+    },
+    "productId": {
+      "$oid": "6ae8bb466fee009710ce2b26"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/products-1793785511190-63713362.webp",
+    "isPrimary": false,
+    "sortOrder": {
+      "$numberInt": "2"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793785511201"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793785511201"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6aeb06fe82490f5144a614e5"
+    },
+    "productId": {
+      "$oid": "6aeb06f982490f5144a61370"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/products-1793787626643-466977758.jpg",
+    "isPrimary": true,
+    "sortOrder": {
+      "$numberInt": "0"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793787646062"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793787646062"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6aeb06fe82490f5144a614e6"
+    },
+    "productId": {
+      "$oid": "6aeb06f982490f5144a61370"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/products-1793787626644-675424277.jpg",
+    "isPrimary": false,
+    "sortOrder": {
+      "$numberInt": "1"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793787646062"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793787646062"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6aeb1c0593768fea0ade0e45"
+    },
+    "productId": {
+      "$oid": "6aeb1c0293768fea0ade0db2"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/products-1793793013009-789720895.png",
+    "isPrimary": true,
+    "sortOrder": {
+      "$numberInt": "0"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793793029350"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793793062707"
+      }
+    },
+    "image_url": "http://localhost:5000/uploads/products/products-1793793013009-789720895.png",
+    "is_primary": true,
+    "product_id": {
+      "$oid": "6aeb1c0293768fea0ade0db2"
+    },
+    "sort_order": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6aeb1c0593768fea0ade0e47"
+    },
+    "productId": {
+      "$oid": "6aeb1c0293768fea0ade0db2"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/products-1793793018041-923884955.png",
+    "isPrimary": false,
+    "sortOrder": {
+      "$numberInt": "1"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793793029350"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793793062707"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6aeb1c0593768fea0ade0e48"
+    },
+    "productId": {
+      "$oid": "6aeb1c0293768fea0ade0db2"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/products-1793793018041-636474111.png",
+    "isPrimary": false,
+    "sortOrder": {
+      "$numberInt": "2"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793793029350"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793793062707"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6aeb1c0593768fea0ade0e49"
+    },
+    "productId": {
+      "$oid": "6aeb1c0293768fea0ade0db2"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/products-1793793018042-264856702.png",
+    "isPrimary": false,
+    "sortOrder": {
+      "$numberInt": "3"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793793029350"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793793062707"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6aeb1c1893768fea0ade0ffd"
+    },
+    "productId": {
+      "$oid": "6aeb1c0293768fea0ade0db2"
+    },
+    "imageUrl": "http://localhost:5000/uploads/products/products-1793793048506-703221122.png",
+    "isPrimary": false,
+    "sortOrder": {
+      "$numberInt": "4"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793793048517"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793793062707"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0a3d74ee7c268d67c3948b"
+    },
+    "productId": {
+      "$oid": "6ac11f462de58adcc60f3c5e"
+    },
+    "imageUrl": "https://press.asus.com/assets/w_640,h_640/0ba7af00-6fc0-415c-a038-b11429f41681/Prime%20GeForce%20RTX%205080.png",
+    "isPrimary": true,
+    "sortOrder": {
+      "$numberInt": "0"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795833204629"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795833204629"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0fde47ab28ed9da91731ad"
+    },
+    "productId": {
+      "$oid": "6ade07f091ec1df1b8447c75"
+    },
+    "imageUrl": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/macbook-pro-14-inch-m3-pro-or-m3.png",
+    "isPrimary": true,
+    "sortOrder": {
+      "$numberInt": "0"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1796202055779"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1796202055779"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0fdf9aab28ed9da917968b"
+    },
+    "productId": {
+      "$oid": "6ae8bb466fee009710ce2b28"
+    },
+    "imageUrl": "https://resource.logitechg.com/w_544,h_466,ar_7:6,c_pad,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/pro-x-superlight-2/new-gallery-assets-2025/pro-x-superlight-2-mice-top-angle-white-gallery-1.png",
+    "isPrimary": true,
+    "sortOrder": {
+      "$numberInt": "0"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1796202394170"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1796202394170"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0fe4374810533ae1abb031"
+    },
+    "productId": {
+      "$oid": "6ade07f091ec1df1b8447c72"
+    },
+    "imageUrl": "https://dlcdnwebimgs.asus.com/gain/ed7b7e64-4523-46a8-b971-095fed4f1163/w692",
+    "isPrimary": true,
+    "sortOrder": {
+      "$numberInt": "0"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1796203575326"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1796203575326"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0fe9534810533ae1abd731"
+    },
+    "productId": {
+      "$oid": "6ade07f091ec1df1b8447c73"
+    },
+    "imageUrl": "https://dlcdnwebimgs.asus.com/gain/76D4B1B0-179E-4711-BB42-F9381B97A622/w1000/h732",
+    "isPrimary": true,
+    "sortOrder": {
+      "$numberInt": "0"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1796204883854"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1796204883854"
+      }
+    }
+  }
+]

@@ -13,6 +13,7 @@ import ShopDetailPage from './pages/ShopDetailPage'
 import PromotionPage from './pages/PromotionPage'
 import CareServicesPage from './pages/CareServicesPage'
 import MainLayout from './layouts/Mainlayout'
+import ProtectedRoute from './components/common/ProtectedRoute'
 
 // Admin Centre (Kênh Quản trị) - layout dashboard riêng cho vai trò Admin
 import AdminLayout from './features/admin/pages/AdminLayout'
@@ -70,35 +71,39 @@ function App() {
             Lưu ý: /shop/:id (trang gian hàng công khai) vẫn phân giải đúng
             vì React Router ưu tiên segment tĩnh hơn segment động.
         ============================================================ */}
-        <Route path="/shop" element={<SellerLayout />}>
-          <Route index element={<SellerOverviewPage />} />
-          <Route path="orders" element={<SellerOrdersPage />} />
-          <Route path="products" element={<SellerProductsPage />} />
-          <Route path="inventory" element={<SellerInventoryPage />} />
-          <Route path="suppliers" element={<SellerSuppliersPage />} />
-          <Route path="vouchers" element={<SellerVouchersPage />} />
-          <Route path="analytics" element={<SellerAnalyticsPage />} />
-          <Route path="finance" element={<SellerFinancePage />} />
-          <Route path="storefront" element={<SellerStorefrontPage />} />
+        <Route element={<ProtectedRoute allowedRoles={['shop', 'admin']} />}>
+          <Route path="/shop" element={<SellerLayout />}>
+            <Route index element={<SellerOverviewPage />} />
+            <Route path="orders" element={<SellerOrdersPage />} />
+            <Route path="products" element={<SellerProductsPage />} />
+            <Route path="inventory" element={<SellerInventoryPage />} />
+            <Route path="suppliers" element={<SellerSuppliersPage />} />
+            <Route path="vouchers" element={<SellerVouchersPage />} />
+            <Route path="analytics" element={<SellerAnalyticsPage />} />
+            <Route path="finance" element={<SellerFinancePage />} />
+            <Route path="storefront" element={<SellerStorefrontPage />} />
+          </Route>
         </Route>
 
         {/* ============================================================
             ADMIN CENTRE — Khu vực Quản trị viên (layout dashboard riêng)
             Backend chặn mọi API quản trị bằng checkRole(['admin']).
         ============================================================ */}
-        <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<AdminDashboardPage />} />
-          <Route path="analytics" element={<AdminAnalyticsPage />} />
-          <Route path="users" element={<AdminUsersPage />} />
-          <Route path="shops" element={<AdminShopsPage />} />
-          <Route path="products" element={<AdminProductsPage />} />
-          <Route path="categories" element={<AdminCategoriesPage />} />
-          <Route path="brands" element={<AdminBrandsPage />} />
-          <Route path="orders" element={<AdminOrdersPage />} />
-          <Route path="finance" element={<AdminFinancePage />} />
-          <Route path="care" element={<AdminCareServicesPage />} />
-          <Route path="vouchers" element={<AdminVouchersPage />} />
-          <Route path="homepage" element={<AdminHomepageBuilderPage />} />
+        <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<AdminDashboardPage />} />
+            <Route path="analytics" element={<AdminAnalyticsPage />} />
+            <Route path="users" element={<AdminUsersPage />} />
+            <Route path="shops" element={<AdminShopsPage />} />
+            <Route path="products" element={<AdminProductsPage />} />
+            <Route path="categories" element={<AdminCategoriesPage />} />
+            <Route path="brands" element={<AdminBrandsPage />} />
+            <Route path="orders" element={<AdminOrdersPage />} />
+            <Route path="finance" element={<AdminFinancePage />} />
+            <Route path="care" element={<AdminCareServicesPage />} />
+            <Route path="vouchers" element={<AdminVouchersPage />} />
+            <Route path="homepage" element={<AdminHomepageBuilderPage />} />
+          </Route>
         </Route>
 
         {/* ============================================================
@@ -117,14 +122,16 @@ function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/dich-vu" element={<CareServicesPage />} />
           <Route path="/geartech-care" element={<CareServicesPage />} />
-          <Route path="/profile" element={<ProfilePage />} />
-          <Route path="/orders" element={<ProfilePage />} />
-          <Route path="/settings" element={<ProfilePage />} />
+          <Route element={<ProtectedRoute />}>
+            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/orders" element={<ProfilePage />} />
+            <Route path="/settings" element={<ProfilePage />} />
+            <Route path="/checkout" element={<CheckoutPage />} />
+            <Route path="/thanh-toan" element={<CheckoutPage />} />
+          </Route>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/gio-hang" element={<CartPage />} />
-          <Route path="/checkout" element={<CheckoutPage />} />
-          <Route path="/thanh-toan" element={<CheckoutPage />} />
           <Route path="/quan-tri" element={<Navigate to="/admin" replace />} />
           {/* Route cũ của khu Chủ shop -> chuyển hướng sang Seller Centre mới */}
           <Route path="/shop-manager" element={<Navigate to="/shop" replace />} />

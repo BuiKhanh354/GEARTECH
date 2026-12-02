@@ -38,14 +38,22 @@ apiClient.interceptors.response.use(
   (error: AxiosError<{ error?: string; message?: string }>) => {
     if (error.response?.status === 401) {
       // Khi nhận mã 401: Xóa phiên xác thực trong Store
-      const currentToken = useAuthStore.getState().token;
+      const currentToken = useAuthStore.getState().token || (typeof window !== 'undefined' ? localStorage.getItem('token') : null);
       if (currentToken) {
         useAuthStore.getState().logout();
         
         // Nếu đang ở các trang cần quyền đăng nhập thì chuyển hướng về login
         if (typeof window !== 'undefined') {
           const path = window.location.pathname;
-          if (path.startsWith('/shop') || path.startsWith('/admin') || path.startsWith('/profile') || path.startsWith('/checkout')) {
+          if (
+            path.startsWith('/shop') ||
+            path.startsWith('/admin') ||
+            path.startsWith('/profile') ||
+            path.startsWith('/orders') ||
+            path.startsWith('/settings') ||
+            path.startsWith('/checkout') ||
+            path.startsWith('/thanh-toan')
+          ) {
             window.location.href = `/login?redirect=${encodeURIComponent(path)}`;
           }
         }

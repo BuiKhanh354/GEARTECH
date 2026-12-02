@@ -1,0 +1,32 @@
+{
+  "database": "gear_tech",
+  "exportedAt": "2026-12-02T11:52:05.055Z",
+  "collections": {
+    "financialtransactions": 19,
+    "stock_movements": 43,
+    "users": 47,
+    "customers": 12,
+    "suppliers": 1,
+    "homepageconfigs": 2,
+    "brands": 11,
+    "productimages": 44,
+    "cartitems": 14,
+    "carts": 15,
+    "withdrawalrequests": 2,
+    "shipments": 2,
+    "shopwallets": 2,
+    "favorites": 3,
+    "categories": 9,
+    "products": 38,
+    "order_items": 35,
+    "platformfeeconfigs": 1,
+    "payments": 35,
+    "vouchers": 9,
+    "categoryspecifications": 9,
+    "reviews": 3,
+    "carebookings": 2,
+    "orders": 40,
+    "shop_followers": 2,
+    "shops": 18
+  }
+}

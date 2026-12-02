@@ -1,0 +1,1063 @@
+[
+  {
+    "_id": {
+      "$oid": "6ae8bfcbd9a90bf62f4e6dcb"
+    },
+    "transactionCode": "FT-REV-20261102-U9B8T4",
+    "shopId": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "orderId": {
+      "$oid": "6ae8bfcbd9a90bf62f4e6dca"
+    },
+    "withdrawalRequestId": null,
+    "type": "ORDER_REVENUE",
+    "amount": {
+      "$numberInt": "950000"
+    },
+    "balanceBefore": {
+      "$numberInt": "0"
+    },
+    "balanceAfter": {
+      "$numberInt": "0"
+    },
+    "orderAmount": {
+      "$numberInt": "1000000"
+    },
+    "shippingFee": {
+      "$numberInt": "30000"
+    },
+    "platformFeeRate": {
+      "$numberInt": "5"
+    },
+    "platformFeeAmount": {
+      "$numberInt": "50000"
+    },
+    "netAmount": {
+      "$numberInt": "950000"
+    },
+    "status": "COMPLETED",
+    "description": "Ghi nhận doanh thu tạm giữ đơn hàng #4E6DCA",
+    "metadata": {
+      "paymentMethod": "MOMO",
+      "paymentStatus": "paid"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793638347703"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793638347703"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae8bfcbd9a90bf62f4e6dce"
+    },
+    "transactionCode": "FT-REV-20261102-R97Q4Z",
+    "shopId": {
+      "$oid": "6adf6c3a4c331b65526da0f0"
+    },
+    "orderId": {
+      "$oid": "6ae8bfcbd9a90bf62f4e6dcd"
+    },
+    "withdrawalRequestId": null,
+    "type": "ORDER_REVENUE",
+    "amount": {
+      "$numberInt": "1900000"
+    },
+    "balanceBefore": {
+      "$numberInt": "0"
+    },
+    "balanceAfter": {
+      "$numberInt": "0"
+    },
+    "orderAmount": {
+      "$numberInt": "2000000"
+    },
+    "shippingFee": {
+      "$numberInt": "30000"
+    },
+    "platformFeeRate": {
+      "$numberInt": "5"
+    },
+    "platformFeeAmount": {
+      "$numberInt": "100000"
+    },
+    "netAmount": {
+      "$numberInt": "1900000"
+    },
+    "status": "COMPLETED",
+    "description": "Ghi nhận doanh thu tạm giữ đơn hàng #4E6DCD",
+    "metadata": {
+      "paymentMethod": "VNPAY",
+      "paymentStatus": "paid"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793638347728"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793638347728"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae8bfcbd9a90bf62f4e6dcf"
+    },
+    "transactionCode": "FT-SET-20261102-4EBQMY",
+    "shopId": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "orderId": {
+      "$oid": "6ae8bfcbd9a90bf62f4e6dca"
+    },
+    "withdrawalRequestId": null,
+    "type": "ORDER_SETTLED",
+    "amount": {
+      "$numberInt": "950000"
+    },
+    "balanceBefore": {
+      "$numberInt": "0"
+    },
+    "balanceAfter": {
+      "$numberInt": "950000"
+    },
+    "orderAmount": {
+      "$numberInt": "1000000"
+    },
+    "shippingFee": {
+      "$numberInt": "30000"
+    },
+    "platformFeeRate": {
+      "$numberInt": "5"
+    },
+    "platformFeeAmount": {
+      "$numberInt": "50000"
+    },
+    "netAmount": {
+      "$numberInt": "950000"
+    },
+    "status": "COMPLETED",
+    "description": "Giải ngân doanh thu khả dụng đơn hàng #4E6DCA",
+    "metadata": {
+      "orderStatus": "pending"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793638347737"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793638347737"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae8bfcbd9a90bf62f4e6dd1"
+    },
+    "transactionCode": "FT-WDR-20261102-575735",
+    "shopId": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "orderId": null,
+    "withdrawalRequestId": {
+      "$oid": "6ae8bfcbd9a90bf62f4e6dd0"
+    },
+    "type": "WITHDRAWAL_REQUEST",
+    "amount": {
+      "$numberInt": "-200000"
+    },
+    "balanceBefore": {
+      "$numberInt": "950000"
+    },
+    "balanceAfter": {
+      "$numberInt": "750000"
+    },
+    "orderAmount": {
+      "$numberInt": "0"
+    },
+    "shippingFee": {
+      "$numberInt": "0"
+    },
+    "platformFeeRate": {
+      "$numberInt": "0"
+    },
+    "platformFeeAmount": {
+      "$numberInt": "0"
+    },
+    "netAmount": {
+      "$numberInt": "0"
+    },
+    "status": "COMPLETED",
+    "description": "Tạo yêu cầu rút tiền 200.000đ về tài khoản Vietcombank - 999988887777",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793638347744"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793638347744"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae8bfcbd9a90bf62f4e6dd2"
+    },
+    "transactionCode": "FT-REJ-20261102-BHAT41",
+    "shopId": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "orderId": null,
+    "withdrawalRequestId": {
+      "$oid": "6ae8bfcbd9a90bf62f4e6dd0"
+    },
+    "type": "WITHDRAWAL_REJECT",
+    "amount": {
+      "$numberInt": "200000"
+    },
+    "balanceBefore": {
+      "$numberInt": "750000"
+    },
+    "balanceAfter": {
+      "$numberInt": "950000"
+    },
+    "orderAmount": {
+      "$numberInt": "0"
+    },
+    "shippingFee": {
+      "$numberInt": "0"
+    },
+    "platformFeeRate": {
+      "$numberInt": "0"
+    },
+    "platformFeeAmount": {
+      "$numberInt": "0"
+    },
+    "netAmount": {
+      "$numberInt": "0"
+    },
+    "status": "COMPLETED",
+    "description": "Hoàn tiền yêu cầu rút WR-20261102-KCKFVJ bị từ chối: Thông tin STK ngân hàng không khớp tên đăng ký",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793638347750"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793638347750"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae8bfcbd9a90bf62f4e6dd4"
+    },
+    "transactionCode": "FT-WDR-20261102-O10B3D",
+    "shopId": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "orderId": null,
+    "withdrawalRequestId": {
+      "$oid": "6ae8bfcbd9a90bf62f4e6dd3"
+    },
+    "type": "WITHDRAWAL_REQUEST",
+    "amount": {
+      "$numberInt": "-100000"
+    },
+    "balanceBefore": {
+      "$numberInt": "950000"
+    },
+    "balanceAfter": {
+      "$numberInt": "850000"
+    },
+    "orderAmount": {
+      "$numberInt": "0"
+    },
+    "shippingFee": {
+      "$numberInt": "0"
+    },
+    "platformFeeRate": {
+      "$numberInt": "0"
+    },
+    "platformFeeAmount": {
+      "$numberInt": "0"
+    },
+    "netAmount": {
+      "$numberInt": "0"
+    },
+    "status": "COMPLETED",
+    "description": "Tạo yêu cầu rút tiền 100.000đ về tài khoản MB Bank - 88882222",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793638347756"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793638347756"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae8bfcbd9a90bf62f4e6dd5"
+    },
+    "transactionCode": "FT-PAY-20261102-WQIFTZ",
+    "shopId": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "orderId": null,
+    "withdrawalRequestId": {
+      "$oid": "6ae8bfcbd9a90bf62f4e6dd3"
+    },
+    "type": "WITHDRAWAL_SUCCESS",
+    "amount": {
+      "$numberInt": "100000"
+    },
+    "balanceBefore": {
+      "$numberInt": "850000"
+    },
+    "balanceAfter": {
+      "$numberInt": "850000"
+    },
+    "orderAmount": {
+      "$numberInt": "0"
+    },
+    "shippingFee": {
+      "$numberInt": "0"
+    },
+    "platformFeeRate": {
+      "$numberInt": "0"
+    },
+    "platformFeeAmount": {
+      "$numberInt": "0"
+    },
+    "netAmount": {
+      "$numberInt": "0"
+    },
+    "status": "COMPLETED",
+    "description": "Giải ngân thành công 100.000đ (Mã giao dịch NH: VND-FT-99281729)",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793638347761"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793638347761"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae8bfcbd9a90bf62f4e6dd7"
+    },
+    "transactionCode": "FT-REV-20261102-UKND66",
+    "shopId": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "orderId": {
+      "$oid": "6ae8bfcbd9a90bf62f4e6dd6"
+    },
+    "withdrawalRequestId": null,
+    "type": "ORDER_REVENUE",
+    "amount": {
+      "$numberInt": "475000"
+    },
+    "balanceBefore": {
+      "$numberInt": "850000"
+    },
+    "balanceAfter": {
+      "$numberInt": "850000"
+    },
+    "orderAmount": {
+      "$numberInt": "500000"
+    },
+    "shippingFee": {
+      "$numberInt": "30000"
+    },
+    "platformFeeRate": {
+      "$numberInt": "5"
+    },
+    "platformFeeAmount": {
+      "$numberInt": "25000"
+    },
+    "netAmount": {
+      "$numberInt": "475000"
+    },
+    "status": "COMPLETED",
+    "description": "Ghi nhận doanh thu tạm giữ đơn hàng #4E6DD6",
+    "metadata": {
+      "paymentMethod": "MOMO",
+      "paymentStatus": "paid"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793638347771"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793638347771"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ae8bfcbd9a90bf62f4e6dd8"
+    },
+    "transactionCode": "FT-CAN-20261102-UOIOOV",
+    "shopId": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "orderId": {
+      "$oid": "6ae8bfcbd9a90bf62f4e6dd6"
+    },
+    "withdrawalRequestId": null,
+    "type": "ORDER_CANCELLED",
+    "amount": {
+      "$numberInt": "-475000"
+    },
+    "balanceBefore": {
+      "$numberInt": "850000"
+    },
+    "balanceAfter": {
+      "$numberInt": "850000"
+    },
+    "orderAmount": {
+      "$numberInt": "0"
+    },
+    "shippingFee": {
+      "$numberInt": "0"
+    },
+    "platformFeeRate": {
+      "$numberInt": "0"
+    },
+    "platformFeeAmount": {
+      "$numberInt": "0"
+    },
+    "netAmount": {
+      "$numberInt": "0"
+    },
+    "status": "COMPLETED",
+    "description": "Hủy ghi nhận doanh thu tạm giữ do hủy đơn hàng #4E6DD6",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793638347777"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793638347777"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6aed927fc6277c118c0b0468"
+    },
+    "transactionCode": "FT-SET-20261106-CPRO0Q",
+    "shopId": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "orderId": {
+      "$oid": "6ae8bfcbd9a90bf62f4e6dd6"
+    },
+    "withdrawalRequestId": null,
+    "type": "ORDER_SETTLED",
+    "amount": {
+      "$numberInt": "475000"
+    },
+    "balanceBefore": {
+      "$numberInt": "850000"
+    },
+    "balanceAfter": {
+      "$numberInt": "1325000"
+    },
+    "orderAmount": {
+      "$numberInt": "500000"
+    },
+    "shippingFee": {
+      "$numberInt": "30000"
+    },
+    "platformFeeRate": {
+      "$numberInt": "5"
+    },
+    "platformFeeAmount": {
+      "$numberInt": "25000"
+    },
+    "netAmount": {
+      "$numberInt": "475000"
+    },
+    "status": "COMPLETED",
+    "description": "Giải ngân doanh thu khả dụng đơn hàng #4E6DD6",
+    "metadata": {
+      "orderStatus": "completed"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1793954431471"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1793954431471"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af497547328a5ea5f8f1e8b"
+    },
+    "transactionCode": "FT-REV-20261111-KKUK5V",
+    "shopId": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "orderId": {
+      "$oid": "6af497537328a5ea5f8f1e80"
+    },
+    "withdrawalRequestId": null,
+    "type": "ORDER_REVENUE",
+    "amount": {
+      "$numberInt": "145796500"
+    },
+    "balanceBefore": {
+      "$numberInt": "1325000"
+    },
+    "balanceAfter": {
+      "$numberInt": "1325000"
+    },
+    "orderAmount": {
+      "$numberInt": "153470000"
+    },
+    "shippingFee": {
+      "$numberInt": "30000"
+    },
+    "platformFeeRate": {
+      "$numberInt": "5"
+    },
+    "platformFeeAmount": {
+      "$numberInt": "7673500"
+    },
+    "netAmount": {
+      "$numberInt": "145796500"
+    },
+    "status": "COMPLETED",
+    "description": "Ghi nhận doanh thu tạm giữ đơn hàng #8F1E80",
+    "metadata": {
+      "paymentMethod": "vnpay",
+      "paymentStatus": "paid"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794414420138"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794414420138"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6af497b47328a5ea5f8f38a5"
+    },
+    "transactionCode": "FT-REV-20261111-CHSNXM",
+    "shopId": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "orderId": {
+      "$oid": "6af497b47328a5ea5f8f389d"
+    },
+    "withdrawalRequestId": null,
+    "type": "ORDER_REVENUE",
+    "amount": {
+      "$numberInt": "142500000"
+    },
+    "balanceBefore": {
+      "$numberInt": "1325000"
+    },
+    "balanceAfter": {
+      "$numberInt": "1325000"
+    },
+    "orderAmount": {
+      "$numberInt": "150000000"
+    },
+    "shippingFee": {
+      "$numberInt": "30000"
+    },
+    "platformFeeRate": {
+      "$numberInt": "5"
+    },
+    "platformFeeAmount": {
+      "$numberInt": "7500000"
+    },
+    "netAmount": {
+      "$numberInt": "142500000"
+    },
+    "status": "COMPLETED",
+    "description": "Ghi nhận doanh thu tạm giữ đơn hàng #8F389D",
+    "metadata": {
+      "paymentMethod": "vnpay",
+      "paymentStatus": "paid"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1794414516272"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1794414516272"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0fde61ab28ed9da917402d"
+    },
+    "transactionCode": "FT-REV-20261202-VTKO53",
+    "shopId": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "orderId": {
+      "$oid": "6b0fde61ab28ed9da9174000"
+    },
+    "withdrawalRequestId": null,
+    "type": "ORDER_REVENUE",
+    "amount": {
+      "$numberInt": "94990500"
+    },
+    "balanceBefore": {
+      "$numberInt": "1325000"
+    },
+    "balanceAfter": {
+      "$numberInt": "1325000"
+    },
+    "orderAmount": {
+      "$numberInt": "99990000"
+    },
+    "shippingFee": {
+      "$numberInt": "120000"
+    },
+    "platformFeeRate": {
+      "$numberInt": "5"
+    },
+    "platformFeeAmount": {
+      "$numberInt": "4999500"
+    },
+    "netAmount": {
+      "$numberInt": "94990500"
+    },
+    "status": "COMPLETED",
+    "description": "Ghi nhận doanh thu tạm giữ đơn hàng #174000",
+    "metadata": {
+      "paymentMethod": "bank_transfer",
+      "paymentStatus": "paid"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1796202081668"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1796202081668"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0fdeaaab28ed9da9177f90"
+    },
+    "transactionCode": "FT-REV-20261202-LRQC38",
+    "shopId": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "orderId": {
+      "$oid": "6b0fdeaaab28ed9da9177f88"
+    },
+    "withdrawalRequestId": null,
+    "type": "ORDER_REVENUE",
+    "amount": {
+      "$numberInt": "94990500"
+    },
+    "balanceBefore": {
+      "$numberInt": "1325000"
+    },
+    "balanceAfter": {
+      "$numberInt": "1325000"
+    },
+    "orderAmount": {
+      "$numberInt": "99990000"
+    },
+    "shippingFee": {
+      "$numberInt": "120000"
+    },
+    "platformFeeRate": {
+      "$numberInt": "5"
+    },
+    "platformFeeAmount": {
+      "$numberInt": "4999500"
+    },
+    "netAmount": {
+      "$numberInt": "94990500"
+    },
+    "status": "COMPLETED",
+    "description": "Ghi nhận doanh thu tạm giữ đơn hàng #177F88",
+    "metadata": {
+      "paymentMethod": "vnpay",
+      "paymentStatus": "paid"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1796202154711"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1796202154711"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0fdfe4ab28ed9da917a521"
+    },
+    "transactionCode": "FT-REV-20261202-RFSIMO",
+    "shopId": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "orderId": {
+      "$oid": "6b0fdfe4ab28ed9da917a519"
+    },
+    "withdrawalRequestId": null,
+    "type": "ORDER_REVENUE",
+    "amount": {
+      "$numberInt": "71250000"
+    },
+    "balanceBefore": {
+      "$numberInt": "1325000"
+    },
+    "balanceAfter": {
+      "$numberInt": "1325000"
+    },
+    "orderAmount": {
+      "$numberInt": "75000000"
+    },
+    "shippingFee": {
+      "$numberInt": "120000"
+    },
+    "platformFeeRate": {
+      "$numberInt": "5"
+    },
+    "platformFeeAmount": {
+      "$numberInt": "3750000"
+    },
+    "netAmount": {
+      "$numberInt": "71250000"
+    },
+    "status": "COMPLETED",
+    "description": "Ghi nhận doanh thu tạm giữ đơn hàng #17A519",
+    "metadata": {
+      "paymentMethod": "vnpay",
+      "paymentStatus": "paid"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1796202468106"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1796202468106"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0fdffcab28ed9da917ba17"
+    },
+    "transactionCode": "FT-REV-20261202-N6B94W",
+    "shopId": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "orderId": {
+      "$oid": "6b0fdffcab28ed9da917ba10"
+    },
+    "withdrawalRequestId": null,
+    "type": "ORDER_REVENUE",
+    "amount": {
+      "$numberInt": "37040500"
+    },
+    "balanceBefore": {
+      "$numberInt": "1325000"
+    },
+    "balanceAfter": {
+      "$numberInt": "1325000"
+    },
+    "orderAmount": {
+      "$numberInt": "38990000"
+    },
+    "shippingFee": {
+      "$numberInt": "120000"
+    },
+    "platformFeeRate": {
+      "$numberInt": "5"
+    },
+    "platformFeeAmount": {
+      "$numberInt": "1949500"
+    },
+    "netAmount": {
+      "$numberInt": "37040500"
+    },
+    "status": "COMPLETED",
+    "description": "Ghi nhận doanh thu tạm giữ đơn hàng #17BA10",
+    "metadata": {
+      "paymentMethod": "vnpay",
+      "paymentStatus": "paid"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1796202492704"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1796202492704"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0fe048ab28ed9da917dbad"
+    },
+    "transactionCode": "FT-REV-20261202-7ZSOJZ",
+    "shopId": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "orderId": {
+      "$oid": "6b0fe048ab28ed9da917dba6"
+    },
+    "withdrawalRequestId": null,
+    "type": "ORDER_REVENUE",
+    "amount": {
+      "$numberInt": "12340500"
+    },
+    "balanceBefore": {
+      "$numberInt": "1325000"
+    },
+    "balanceAfter": {
+      "$numberInt": "1325000"
+    },
+    "orderAmount": {
+      "$numberInt": "12990000"
+    },
+    "shippingFee": {
+      "$numberInt": "65000"
+    },
+    "platformFeeRate": {
+      "$numberInt": "5"
+    },
+    "platformFeeAmount": {
+      "$numberInt": "649500"
+    },
+    "netAmount": {
+      "$numberInt": "12340500"
+    },
+    "status": "COMPLETED",
+    "description": "Ghi nhận doanh thu tạm giữ đơn hàng #17DBA6",
+    "metadata": {
+      "paymentMethod": "vnpay",
+      "paymentStatus": "paid"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1796202568650"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1796202568650"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0fe274b9ca794d5ae6c494"
+    },
+    "transactionCode": "FT-REV-20261202-OA1BES",
+    "shopId": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "orderId": {
+      "$oid": "6b0fe266b9ca794d5ae6c30b"
+    },
+    "withdrawalRequestId": null,
+    "type": "ORDER_REVENUE",
+    "amount": {
+      "$numberInt": "12340500"
+    },
+    "balanceBefore": {
+      "$numberInt": "1325000"
+    },
+    "balanceAfter": {
+      "$numberInt": "1325000"
+    },
+    "orderAmount": {
+      "$numberInt": "12990000"
+    },
+    "shippingFee": {
+      "$numberInt": "30000"
+    },
+    "platformFeeRate": {
+      "$numberInt": "5"
+    },
+    "platformFeeAmount": {
+      "$numberInt": "649500"
+    },
+    "netAmount": {
+      "$numberInt": "12340500"
+    },
+    "status": "COMPLETED",
+    "description": "Ghi nhận doanh thu tạm giữ đơn hàng #E6C30B",
+    "metadata": {
+      "paymentMethod": "VNPAY",
+      "paymentStatus": "paid"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1796203124266"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1796203124266"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0fe309d588df08deb79b0a"
+    },
+    "transactionCode": "FT-REV-20261202-L5F0QI",
+    "shopId": {
+      "$oid": "6ac11efa2de58adcc60f3c56"
+    },
+    "orderId": {
+      "$oid": "6b0fe2dbd588df08deb76f6f"
+    },
+    "withdrawalRequestId": null,
+    "type": "ORDER_REVENUE",
+    "amount": {
+      "$numberInt": "37040500"
+    },
+    "balanceBefore": {
+      "$numberInt": "1325000"
+    },
+    "balanceAfter": {
+      "$numberInt": "1325000"
+    },
+    "orderAmount": {
+      "$numberInt": "38990000"
+    },
+    "shippingFee": {
+      "$numberInt": "120000"
+    },
+    "platformFeeRate": {
+      "$numberInt": "5"
+    },
+    "platformFeeAmount": {
+      "$numberInt": "1949500"
+    },
+    "netAmount": {
+      "$numberInt": "37040500"
+    },
+    "status": "COMPLETED",
+    "description": "Ghi nhận doanh thu tạm giữ đơn hàng #B76F6F",
+    "metadata": {
+      "paymentMethod": "VNPAY",
+      "paymentStatus": "paid"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1796203273371"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1796203273371"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  }
+]
