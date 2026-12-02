@@ -151,21 +151,21 @@ export default function AIChatbotWidget() {
             className="w-[360px] sm:w-[410px] h-[550px] bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-2xl flex flex-col overflow-hidden mb-3 backdrop-blur-xl"
           >
             {/* Header */}
-            <div className="p-4 bg-gradient-to-r from-zinc-900 via-zinc-950 to-black text-white flex items-center justify-between border-b border-zinc-800">
+            <div className="p-4 bg-gradient-to-r from-rose-50 via-white to-zinc-50 dark:from-zinc-900 dark:via-zinc-950 dark:to-black text-zinc-900 dark:text-white flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shadow-[0_0_15px_rgba(255,70,85,0.4)] overflow-hidden">
-                  <img src="/vau-logo-text.svg" alt="GEARTECH AI" className="w-full h-full object-contain" />
+                <div className="w-10 h-10 rounded-xl bg-white border border-zinc-200 dark:border-zinc-700 flex items-center justify-center shadow-sm dark:shadow-[0_0_15px_rgba(255,70,85,0.4)] overflow-hidden">
+                  <img src="/favicon.png" alt="GEARTECH AI" className="w-full h-full object-contain" />
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <h3 className="text-xs font-black uppercase tracking-wider text-white">GEARTECH AI</h3>
-                    <span className="px-1.5 py-0.5 rounded text-[8px] font-mono font-bold bg-[#ff4655]/20 text-[#ff4655] border border-[#ff4655]/40 flex items-center gap-0.5">
+                    <h3 className="text-xs font-black uppercase tracking-wider text-zinc-900 dark:text-white">GEARTECH AI</h3>
+                    <span className="px-1.5 py-0.5 rounded text-[8px] font-mono font-bold bg-[#ff4655]/10 dark:bg-[#ff4655]/20 text-[#ff4655] border border-[#ff4655]/30 dark:border-[#ff4655]/40 flex items-center gap-0.5">
                       <Cpu size={10} weight="bold" />
                       {aiModel}
                     </span>
                   </div>
-                  <span className="text-[10px] text-emerald-400 font-mono flex items-center gap-1.5 mt-0.5">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono flex items-center gap-1.5 mt-0.5">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse"></span>
                     {aiOnline ? 'Ollama Trực tuyến • Tư vấn 24/7' : 'Đang kết nối lại'}
                   </span>
                 </div>
@@ -174,14 +174,14 @@ export default function AIChatbotWidget() {
               <div className="flex items-center gap-1">
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="w-7 h-7 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800/80 flex items-center justify-center transition-colors"
+                  className="w-7 h-7 rounded-lg text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-200/70 dark:hover:bg-zinc-800/80 flex items-center justify-center transition-colors"
                   title="Thu nhỏ"
                 >
                   <Minus size={14} weight="bold" />
                 </button>
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="w-7 h-7 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800/80 flex items-center justify-center transition-colors"
+                  className="w-7 h-7 rounded-lg text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-200/70 dark:hover:bg-zinc-800/80 flex items-center justify-center transition-colors"
                   title="Đóng chat"
                 >
                   <X size={15} weight="bold" />
@@ -247,7 +247,8 @@ export default function AIChatbotWidget() {
                               >
                                 <div className="w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-zinc-100 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/60 p-1">
                                   <SafeProductImage
-                                    src={prod.image}
+                                    src={prod.image || (prod as any).imageEmoji}
+                                    gallery={(prod as any).gallery}
                                     alt={prod.name}
                                     className="w-full h-full object-contain"
                                     fallbackIcon="💻"
@@ -337,10 +338,8 @@ export default function AIChatbotWidget() {
         className="group relative flex items-center gap-2.5 bg-gradient-to-r from-[#ff4655] via-purple-600 to-[#ff4655] text-white p-3.5 rounded-full shadow-2xl shadow-[#ff4655]/40 border-2 border-white/20 transition-all cursor-pointer"
         aria-label="Trợ lý AI GearTech"
       >
-        <span className="relative flex items-center justify-center w-7 h-7 rounded-full bg-white p-0.5">
-          <img src="/vau-logo-text.svg" alt="GearTech BOT" className="w-full h-full object-contain" />
-          <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-white dark:border-zinc-950 animate-ping"></span>
-          <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-white dark:border-zinc-950"></span>
+        <span className="relative flex items-center justify-center w-8 h-8 rounded-full bg-white overflow-hidden">
+          <img src="/favicon.png" alt="GearTech BOT" className="w-full h-full object-contain" />
         </span>
 
         {/* Nhãn mở rộng khi hover */}
