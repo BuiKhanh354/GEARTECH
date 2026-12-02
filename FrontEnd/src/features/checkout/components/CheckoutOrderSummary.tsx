@@ -9,6 +9,7 @@ import {
   Info
 } from '@phosphor-icons/react'
 import { formatPrice } from '../../../utils/format'
+import { SafeProductImage } from '../../../components/common/ProductImage'
 import type { VoucherItem } from '../../../services/voucherService'
 import type { CartStoreItem } from '../../../store/cartStore'
 
@@ -67,8 +68,13 @@ export const CheckoutOrderSummary: React.FC<CheckoutOrderSummaryProps> = ({
       <div className="max-h-72 overflow-y-auto space-y-3.5 pr-1 divide-y divide-zinc-100 dark:divide-zinc-800/60">
         {cartItems.map((item) => (
           <div key={item.id} className="pt-3.5 first:pt-0 flex items-center gap-3">
-            <div className="w-14 h-14 rounded-2xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700/60 flex items-center justify-center text-2xl flex-shrink-0">
-              {item.imageEmoji}
+            <div className="w-14 h-14 rounded-2xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700/60 flex items-center justify-center flex-shrink-0 overflow-hidden">
+              <SafeProductImage
+                src={item.imageEmoji}
+                gallery={item.gallery}
+                alt={item.title}
+                className="w-full h-full object-cover"
+              />
             </div>
             <div className="flex-1 min-w-0">
               <h4 className="text-xs font-bold text-zinc-900 dark:text-zinc-200 truncate">

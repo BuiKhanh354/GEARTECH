@@ -16,7 +16,7 @@ export default function BannerSliderEditor({
 
   const handleAddBanner = () => {
     const newBanner: HomepageBannerItem = {
-      title: 'BANNER CHIẾN HẠM MỚI',
+      title: 'BANNER SẢN PHẨM MỚI',
       badge: 'NEW ARRIVAL',
       subtitle: 'FPS 240+ RAY TRACING',
       description: 'Trang bị cấu hình tối tân nhất đạt chuẩn thi đấu esports.',

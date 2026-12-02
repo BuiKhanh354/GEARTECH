@@ -83,7 +83,7 @@ export default function SectionEditorPanel({
               type="text"
               value={selectedSection.title}
               onChange={e => onUpdateSection(selectedSection.sectionKey, { title: e.target.value })}
-              placeholder="VD: PC Gaming Chiến Hạm, Laptop..."
+              placeholder="VD: PC Gaming Cao Cấp, Laptop..."
               className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs font-medium text-zinc-900 dark:text-white focus:outline-hidden focus:border-[#ff4655]"
             />
           </div>

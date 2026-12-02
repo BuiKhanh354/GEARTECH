@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import {
   SquaresFour, ChartLineUp, Users, Storefront, Package, TreeStructure,
   Tag, Receipt, CaretLeft, List, X, SignOut, User,
-  ArrowSquareOut, Gear, Browsers, Wallet, Wrench
+  ArrowSquareOut, Gear, Browsers, Wallet, Wrench, Sun, Moon
 } from '@phosphor-icons/react'
 import apiClient from '../../../api/client'
 
@@ -294,17 +294,17 @@ export default function AdminLayout() {
   )
 
   return (
-    <div className="min-h-screen bg-[#F1F5F9] text-slate-800">
+    <div className="admin-shell min-h-screen bg-[#F1F5F9] dark:bg-[#0B1120] text-slate-800 dark:text-slate-100 transition-colors">
       {/* Sidebar desktop (nền navy #101827, thu gọn được) */}
       <aside
-        className={`hidden lg:flex fixed inset-y-0 left-0 z-40 flex-col bg-[#101827] transition-all duration-200 ${
+        className={`hidden lg:flex fixed inset-y-0 left-0 z-40 flex-col bg-[#101827] dark:bg-[#090E1A] dark:border-r dark:border-slate-800/80 transition-all duration-200 ${
           collapsed ? 'w-[68px]' : 'w-60'
         }`}
       >
         {sidebarContent(collapsed)}
         <button
           onClick={() => setCollapsed(!collapsed)}
-          className="absolute -right-3 top-16 w-6 h-6 bg-white border border-slate-200 rounded-full shadow-sm flex items-center justify-center text-slate-400 hover:text-[#2563EB] hover:border-blue-200 transition-colors cursor-pointer"
+          className="absolute -right-3 top-16 w-6 h-6 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full shadow-sm flex items-center justify-center text-slate-400 hover:text-[#2563EB] dark:hover:text-blue-400 hover:border-blue-200 dark:hover:border-blue-500/50 transition-colors cursor-pointer"
           title={collapsed ? 'Mở rộng sidebar' : 'Thu gọn sidebar'}
         >
           <CaretLeft size={12} weight="bold" className={`transition-transform ${collapsed ? 'rotate-180' : ''}`} />
@@ -339,48 +339,63 @@ export default function AdminLayout() {
       </AnimatePresence>
 
       {/* Header */}
-      <header className={`sticky top-0 z-30 h-14 bg-white border-b border-slate-200 flex items-center gap-3 px-4 lg:px-6 ${collapsed ? 'lg:pl-[80px]' : 'lg:pl-64'} transition-all duration-200`}>
+      <header className={`sticky top-0 z-30 h-14 bg-white dark:bg-[#111827]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 flex items-center gap-3 px-4 lg:px-6 ${collapsed ? 'lg:pl-[80px]' : 'lg:pl-64'} transition-all duration-200`}>
         <button
           onClick={() => setSidebarOpen(true)}
-          className="lg:hidden p-2 -ml-2 rounded-lg text-slate-500 hover:bg-slate-100"
+          className="lg:hidden p-2 -ml-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
           aria-label="Mở menu"
         >
           <List size={20} />
         </button>
 
         <div className="min-w-0 flex items-center gap-1.5 text-xs">
-          <Link to="/admin" className="font-semibold text-slate-500 hover:text-[#2563EB] transition-colors hidden sm:inline">Admin</Link>
-          <span className="text-slate-300 hidden sm:inline">/</span>
-          <span className="font-bold text-slate-800 truncate">{breadcrumbFor(location.pathname)}</span>
+          <Link to="/admin" className="font-semibold text-slate-500 dark:text-slate-400 hover:text-[#2563EB] dark:hover:text-blue-400 transition-colors hidden sm:inline">Admin</Link>
+          <span className="text-slate-300 dark:text-slate-600 hidden sm:inline">/</span>
+          <span className="font-bold text-slate-800 dark:text-slate-100 truncate">{breadcrumbFor(location.pathname)}</span>
         </div>
 
         <div className="ml-auto flex items-center gap-1.5 sm:gap-3">
-          <span className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-50 text-[#2563EB] text-[10px] font-bold uppercase tracking-wide">
+          <button
+            onClick={() => {
+              const isDark = document.documentElement.classList.contains('dark')
+              const next = isDark ? 'light' : 'dark'
+              document.documentElement.classList.toggle('dark', next === 'dark')
+              localStorage.setItem('theme', next)
+            }}
+            className="p-2 rounded-lg text-slate-500 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            title="Chuyển chế độ Sáng / Tối"
+            aria-label="Chuyển chế độ Sáng / Tối"
+          >
+            <Sun size={18} className="hidden dark:block text-amber-400" />
+            <Moon size={18} className="block dark:hidden text-slate-600" />
+          </button>
+
+          <span className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-50 dark:bg-blue-500/15 text-[#2563EB] dark:text-blue-400 border border-transparent dark:border-blue-500/25 text-[10px] font-bold uppercase tracking-wide">
             <Gear size={12} weight="fill" /> Quản trị viên
           </span>
 
           <div className="relative">
             <button
               onClick={() => setAccountMenuOpen(!accountMenuOpen)}
-              className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-100 transition-colors"
+              className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
             >
               <span className="w-7 h-7 rounded-full bg-[#2563EB] text-white flex items-center justify-center text-[11px] font-black uppercase">
                 {(admin?.name || 'A').slice(0, 1)}
               </span>
-              <span className="hidden sm:block text-xs font-bold text-slate-700 max-w-[120px] truncate">{admin?.name}</span>
+              <span className="hidden sm:block text-xs font-bold text-slate-700 dark:text-slate-200 max-w-[120px] truncate">{admin?.name}</span>
             </button>
             {accountMenuOpen && (
-              <div className="absolute right-0 top-full mt-1.5 w-56 bg-white border border-slate-200 rounded-xl shadow-lg p-2 z-50">
-                <div className="px-3 py-2 border-b border-slate-100 mb-1">
-                  <p className="text-xs font-bold text-slate-800 truncate">{admin?.name}</p>
+              <div className="absolute right-0 top-full mt-1.5 w-56 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl shadow-lg p-2 z-50">
+                <div className="px-3 py-2 border-b border-slate-100 dark:border-slate-800 mb-1">
+                  <p className="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">{admin?.name}</p>
                   <p className="text-[11px] text-slate-400 truncate">{admin?.email}</p>
                 </div>
-                <Link to="/profile" className="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-slate-50 text-xs font-semibold text-slate-700">
+                <Link to="/profile" className="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200">
                   <User size={15} className="text-slate-400" /> Trang cá nhân
                 </Link>
                 <button
                   onClick={handleLogout}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-rose-50 text-xs font-semibold text-rose-600 cursor-pointer"
+                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-500/10 text-xs font-semibold text-rose-600 dark:text-rose-400 cursor-pointer"
                 >
                   <SignOut size={15} /> Đăng xuất
                 </button>

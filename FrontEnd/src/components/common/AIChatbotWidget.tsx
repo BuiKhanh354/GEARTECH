@@ -2,11 +2,9 @@ import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { 
-  ChatTeardropDots, 
   X, 
   PaperPlaneTilt, 
   Sparkle, 
-  Robot, 
   ArrowsClockwise, 
   Minus,
   Lightbulb,
@@ -155,8 +153,8 @@ export default function AIChatbotWidget() {
             {/* Header */}
             <div className="p-4 bg-gradient-to-r from-zinc-900 via-zinc-950 to-black text-white flex items-center justify-between border-b border-zinc-800">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ff4655] to-purple-600 text-white flex items-center justify-center shadow-[0_0_15px_rgba(255,70,85,0.5)]">
-                  <Robot size={22} weight="fill" />
+                <div className="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shadow-[0_0_15px_rgba(255,70,85,0.4)] overflow-hidden">
+                  <img src="/vau-logo-text.svg" alt="GEARTECH AI" className="w-full h-full object-contain" />
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
@@ -339,10 +337,10 @@ export default function AIChatbotWidget() {
         className="group relative flex items-center gap-2.5 bg-gradient-to-r from-[#ff4655] via-purple-600 to-[#ff4655] text-white p-3.5 rounded-full shadow-2xl shadow-[#ff4655]/40 border-2 border-white/20 transition-all cursor-pointer"
         aria-label="Trợ lý AI GearTech"
       >
-        <span className="relative">
-          <ChatTeardropDots size={24} weight="fill" />
-          <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-white dark:border-zinc-950 animate-ping"></span>
-          <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-white dark:border-zinc-950"></span>
+        <span className="relative flex items-center justify-center w-7 h-7 rounded-full bg-white p-0.5">
+          <img src="/vau-logo-text.svg" alt="GearTech BOT" className="w-full h-full object-contain" />
+          <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-white dark:border-zinc-950 animate-ping"></span>
+          <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-white dark:border-zinc-950"></span>
         </span>
 
         {/* Nhãn mở rộng khi hover */}

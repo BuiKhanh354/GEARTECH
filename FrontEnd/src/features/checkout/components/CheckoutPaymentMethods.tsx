@@ -93,7 +93,7 @@ export const CheckoutPaymentMethods: React.FC<CheckoutPaymentMethodsProps> = ({
               className={`p-4 rounded-2xl border-2 cursor-pointer transition-all ${
                 isSelected
                   ? 'border-[#ff4655] bg-[#ff4655]/5 dark:bg-[#ff4655]/10 shadow-sm'
-                  : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-850/40'
+                  : 'border-zinc-200 dark:border-slate-700/80 hover:border-zinc-300 dark:hover:border-indigo-400/60 bg-zinc-50/50 dark:bg-slate-900/75 dark:hover:bg-slate-800/80'
               }`}
             >
               <div className="flex items-center justify-between">

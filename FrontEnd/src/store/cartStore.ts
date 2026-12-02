@@ -22,6 +22,8 @@ export interface CartProductInput {
   imageEmoji?: string
   image?: string
   imageUrl?: string
+  gallery?: string[]
+  images?: string[]
   categoryName?: string
   category?: string
   brand?: string
@@ -58,6 +60,7 @@ export interface CartStoreItem {
   priceLockRemainingMs?: number
   promotionNote?: string
   imageEmoji: string
+  gallery?: string[]
   categoryName: string
   shopName: string
   quantity: number
@@ -127,7 +130,8 @@ export const useCartStore = create<CartState>()(
               priceLockExpiresAt: i.priceLockExpiresAt,
               priceLockRemainingMs: i.priceLockRemainingMs,
               promotionNote: i.promotionNote,
-              imageEmoji: i.imageEmoji || '📦',
+              imageEmoji: i.imageEmoji || (Array.isArray((i as any).gallery) && (i as any).gallery[0]) || '📦',
+              gallery: Array.isArray((i as any).gallery) ? (i as any).gallery : [],
               categoryName: i.categoryName || 'Linh kiện',
               shopName: i.shop?.name || 'GEARTECH OFFICIAL',
               quantity: i.quantity,
@@ -181,7 +185,12 @@ export const useCartStore = create<CartState>()(
                 originalPrice: isPromo ? (product.oldPrice ?? undefined) : product.price,
                 isPriceLocked: isPromo,
                 promotionNote: isPromo ? 'Giữ giá ưu đãi 48 giờ' : undefined,
-                imageEmoji: String(product.imageEmoji || product.image || product.imageUrl || '📦'),
+                imageEmoji: String(
+                  (product.imageEmoji && /^(https?:\/\/|\/|data:image\/)/i.test(product.imageEmoji))
+                    ? product.imageEmoji
+                    : (product.gallery?.[0] || product.images?.[0] || product.image || product.imageUrl || product.imageEmoji || '📦')
+                ),
+                gallery: Array.isArray(product.gallery) ? product.gallery : (Array.isArray(product.images) ? product.images : []),
                 categoryName: product.categoryName || 'Linh kiện',
                 shopName,
                 quantity: Math.min(maxStock, numQty),
@@ -213,7 +222,8 @@ export const useCartStore = create<CartState>()(
                   priceLockExpiresAt: i.priceLockExpiresAt,
                   priceLockRemainingMs: i.priceLockRemainingMs,
                   promotionNote: i.promotionNote,
-                  imageEmoji: i.imageEmoji || '📦',
+                  imageEmoji: i.imageEmoji || (Array.isArray((i as any).gallery) && (i as any).gallery[0]) || '📦',
+              gallery: Array.isArray((i as any).gallery) ? (i as any).gallery : [],
                   categoryName: i.categoryName || 'Linh kiện',
                   shopName: i.shop?.name || 'GEARTECH OFFICIAL',
                   quantity: i.quantity,

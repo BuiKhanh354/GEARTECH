@@ -169,7 +169,7 @@ export default function AboutPage() {
 
           <h1 className="text-3xl sm:text-6xl font-black tracking-tight leading-none uppercase text-white">
             ĐIỂM TỰA CÔNG NGHỆ CỦA <br/>
-            <span className="text-[#ff4655] text-glow">NHỮNG CHIẾN HẠM BẤT KHẢ CHIẾN BẠI</span>
+            <span className="text-[#ff4655] text-glow">NHỮNG HỆ THỐNG ĐỈNH CAO HIỆU NĂNG</span>
           </h1>
 
           <p className="text-xs sm:text-base text-zinc-400 font-medium leading-relaxed tracking-wide max-w-2xl">

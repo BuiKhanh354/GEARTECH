@@ -51,7 +51,7 @@ const PRESET_BANNERS = [
 ]
 
 const COLOR_PRESETS = [
-  { name: 'Valorant Red', hex: '#ff4655' },
+  { name: 'GearTech Red', hex: '#ff4655' },
   { name: 'Cyberpunk Cyan', hex: '#00ffcc' },
   { name: 'Electric Purple', hex: '#a855f7' },
   { name: 'Gaming Amber', hex: '#f59e0b' },
@@ -62,7 +62,7 @@ const COLOR_PRESETS = [
 const TEXT_COLOR_PRESETS = [
   { name: 'Trắng Sáng', hex: '#ffffff' },
   { name: 'Vàng Cyber', hex: '#facc15' },
-  { name: 'Đỏ Valorant', hex: '#ff4655' },
+  { name: 'Đỏ GearTech', hex: '#ff4655' },
   { name: 'Xanh Cyan', hex: '#00ffcc' },
   { name: 'Tím Neon', hex: '#c084fc' },
   { name: 'Cam Gaming', hex: '#fb923c' },

@@ -66,6 +66,7 @@ export const CartItemRow: React.FC<CartItemRowProps> = ({
           >
             <SafeProductImage
               src={item.imageEmoji}
+              gallery={item.gallery}
               alt={item.title}
               className="w-full h-full object-cover"
             />

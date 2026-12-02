@@ -4,7 +4,6 @@ import {
   InstagramLogo, 
   YoutubeLogo, 
   TwitterLogo,
-  GameController,
   MapPin,
   Envelope,
   PhoneCall
@@ -26,12 +25,12 @@ export default function Footer() {
               to="/Trang-chu" 
               className="group flex items-center gap-3 tracking-widest text-lg font-black uppercase text-zinc-900 dark:text-white"
             >
-              <span className="flex items-center justify-center w-8 h-8 rounded bg-[#ff4655] text-white shadow-[0_0_12px_rgba(255,70,85,0.4)]">
-                <GameController size={18} weight="fill" />
+              <span className="flex items-center justify-center w-10 h-10 rounded-lg bg-white border border-zinc-200 dark:border-zinc-700 p-0.5 shadow-sm overflow-hidden">
+                <img src="/vaa-logo.png" alt="VAA Logo" className="w-full h-full object-contain" />
               </span>
               <div className="flex flex-col">
                 <span className="text-xs font-black tracking-[0.22em] leading-none text-zinc-900 dark:text-white">GEARTECH</span>
-                <span className="text-[8px] font-bold tracking-[0.35em] text-[#ff4655] mt-0.5">VALORANT ED.</span>
+                <span className="text-[8px] font-bold tracking-[0.28em] text-[#ff4655] mt-0.5">TECH MARKETPLACE</span>
               </div>
             </Link>
             <p className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400 font-medium">

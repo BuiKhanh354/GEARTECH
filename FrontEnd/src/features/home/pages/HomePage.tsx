@@ -451,16 +451,18 @@ const HomePage: React.FC = () => {
                       <div 
                         key={bIdx}
                         onClick={() => navigate(banner.link || '/ProductPage')}
-                        className={`group relative overflow-hidden rounded-2xl p-7 bg-gradient-to-br ${banner.bgGradient || 'from-zinc-950 via-zinc-900 to-black'} border border-zinc-800 hover:border-[#ff4655]/70 transition-all duration-300 cursor-pointer shadow-lg flex flex-col justify-between min-h-[230px]`}
+                        className="group relative overflow-hidden rounded-2xl p-7 border border-zinc-200 dark:border-zinc-800 hover:border-[#ff4655]/70 transition-all duration-300 cursor-pointer shadow-sm dark:shadow-lg flex flex-col justify-between min-h-[230px]"
                       >
                         {banner.imageUrl && (
-                          <img
-                            src={banner.imageUrl}
-                            alt={banner.title}
-                            className="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:opacity-45 transition-opacity pointer-events-none"
-                          />
+                          <>
+                            <img
+                              src={banner.imageUrl}
+                              alt={banner.title}
+                              className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-500 pointer-events-none"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/40 to-transparent dark:from-zinc-950/85 dark:via-zinc-950/40 dark:to-transparent pointer-events-none" />
+                          </>
                         )}
-                        <div className="absolute top-0 right-0 w-64 h-64 bg-[#ff4655]/15 rounded-full blur-3xl group-hover:bg-[#ff4655]/25 transition-all pointer-events-none"></div>
                         <div className="relative z-10 space-y-3">
                           <div className="flex items-center gap-2">
                             {banner.badge && (
@@ -469,21 +471,21 @@ const HomePage: React.FC = () => {
                               </span>
                             )}
                             {banner.subtitle && (
-                              <span className="text-[10px] font-mono font-bold text-zinc-400">{banner.subtitle}</span>
+                              <span className="text-[10px] font-mono font-bold text-zinc-700 dark:text-zinc-300">{banner.subtitle}</span>
                             )}
                           </div>
-                          <h3 className="text-xl font-black uppercase text-white tracking-tight group-hover:text-[#ff4655] transition-colors max-w-md">
+                          <h3 className="text-xl font-black uppercase text-zinc-900 dark:text-white tracking-tight group-hover:text-[#ff4655] transition-colors max-w-md">
                             {banner.title}
                           </h3>
                           {banner.description && (
-                            <p className="text-xs text-zinc-400 max-w-sm leading-relaxed">
+                            <p className="text-xs text-zinc-700 dark:text-zinc-300 max-w-sm leading-relaxed">
                               {banner.description}
                             </p>
                           )}
                         </div>
                         <div className="relative z-10 pt-4 flex items-center justify-between">
                           <span className="text-xs font-black text-[#ff4655] uppercase tracking-wider">{banner.priceTag}</span>
-                          <span className="px-4 py-2 bg-white text-zinc-950 group-hover:bg-[#ff4655] group-hover:text-white rounded text-[10px] font-black uppercase tracking-widest transition-all shadow-md flex items-center gap-1.5">
+                          <span className="px-4 py-2 bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 group-hover:bg-[#ff4655] group-hover:text-white rounded text-[10px] font-black uppercase tracking-widest transition-all shadow-md flex items-center gap-1.5">
                             {banner.ctaText || 'Khám phá ngay'} <ArrowUpRight size={13} weight="bold" />
                           </span>
                         </div>
@@ -502,7 +504,7 @@ const HomePage: React.FC = () => {
                           // {sec.title}
                         </h3>
                       </div>
-                      <span className="text-[10px] font-mono font-bold text-zinc-400 uppercase tracking-wider hidden sm:inline">
+                      <span className="text-[10px] font-mono font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider hidden sm:inline">
                         {sec.subtitle || 'PHÂN KHU CÔNG NGHỆ CHUYÊN SÂU'}
                       </span>
                     </div>
@@ -511,7 +513,7 @@ const HomePage: React.FC = () => {
                       variants={containerVariants}
                       initial="hidden"
                       animate="show"
-                      className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-3"
+                      className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5"
                     >
                       {categories.slice(0, sec.config?.limit || 10).map((cat) => (
                         <motion.div
@@ -519,16 +521,16 @@ const HomePage: React.FC = () => {
                           variants={itemVariants}
                           whileHover={{ y: -5, scale: 1.02 }}
                           onClick={() => navigate(`/ProductPage?category=${cat.slug}`)}
-                          className="bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 hover:border-[#ff4655]/60 hover:shadow-[0_0_20px_rgba(255,70,85,0.25)] rounded-xl p-3.5 flex flex-col items-center justify-between text-center cursor-pointer shadow-sm transition-all duration-300 group min-h-[125px]"
+                          className="min-w-0 w-full overflow-hidden bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 hover:border-[#ff4655]/60 hover:shadow-[0_0_20px_rgba(255,70,85,0.25)] rounded-xl p-3.5 flex flex-col items-center justify-between text-center cursor-pointer shadow-sm transition-all duration-300 group min-h-[125px]"
                         >
-                          <div className="w-11 h-11 rounded-lg bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700/80 text-[#ff4655] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#ff4655] group-hover:text-white transition-all shadow-inner">
+                          <div className="w-11 h-11 rounded-lg bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700/80 text-[#ff4655] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[#ff4655] group-hover:text-white transition-all shadow-inner">
                             {cat.icon}
                           </div>
-                          <div className="mt-2 space-y-0.5">
-                            <span className="text-[10px] font-black text-zinc-800 dark:text-zinc-200 leading-tight uppercase tracking-wider block group-hover:text-[#ff4655] transition-colors line-clamp-1">
+                          <div className="mt-2 space-y-0.5 w-full min-w-0">
+                            <span className="text-[10px] font-black text-zinc-800 dark:text-zinc-200 leading-tight uppercase tracking-wider block group-hover:text-[#ff4655] transition-colors truncate">
                               {cat.name}
                             </span>
-                            <span className="text-[8px] font-mono text-zinc-400 dark:text-zinc-500 block uppercase">
+                            <span className="text-[8px] font-mono text-zinc-500 dark:text-zinc-400 block uppercase truncate">
                               {cat.subtitle}
                             </span>
                           </div>
@@ -934,20 +936,20 @@ const HomePage: React.FC = () => {
         )}
 
         {/* SECTION E: BỘ LỌC CẤU HÌNH THEO NGÂN SÁCH (QUICK BUDGET CONFIGURATOR WIDGET) */}
-        <section className="p-6 bg-gradient-to-r from-zinc-900/90 via-zinc-950/90 to-zinc-900/90 border border-zinc-800 rounded-2xl shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <section className="p-6 bg-white dark:bg-gradient-to-r dark:from-zinc-900/90 dark:via-zinc-950/90 dark:to-zinc-900/90 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-sm dark:shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-1 text-center md:text-left">
             <span className="text-[10px] font-mono font-black text-[#ff4655] uppercase tracking-widest">// CẤU HÌNH THEO TÚI TIỀN</span>
-            <h4 className="text-base font-black uppercase text-white tracking-wider">
+            <h4 className="text-base font-black uppercase text-zinc-900 dark:text-white tracking-wider">
               BẠN ĐANG TÌM CẤU HÌNH THEO MỨC NGÂN SÁCH NÀO?
             </h4>
-            <p className="text-xs text-zinc-400">
+            <p className="text-xs text-zinc-600 dark:text-zinc-400">
               Chọn mức giá dự kiến để xem ngay các bộ PC & Laptop tối ưu hiệu năng tốt nhất trong tầm giá.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-2.5">
             {[
-              { label: '< 15 Triệu', desc: 'Esports LOL/Valorant', max: 15000000 },
+              { label: '< 15 Triệu', desc: 'Esports & Văn phòng', max: 15000000 },
               { label: '15 - 25 Triệu', desc: 'Stream & AAA 1080p', min: 15000000, max: 25000000 },
               { label: '25 - 45 Triệu', desc: '2K 165Hz & Đồ họa', min: 25000000, max: 45000000 },
               { label: '> 45 Triệu', desc: '4K Ray Tracing & AI', min: 45000000 }
@@ -960,12 +962,12 @@ const HomePage: React.FC = () => {
                   if (budget.max) query += `maxPrice=${budget.max}`
                   navigate(query)
                 }}
-                className="px-4 py-2.5 bg-zinc-800/80 hover:bg-[#ff4655] border border-zinc-700/80 hover:border-[#ff4655] rounded-xl text-left transition-all cursor-pointer group shadow-sm"
+                className="px-4 py-2.5 bg-zinc-100 dark:bg-zinc-800/80 hover:bg-[#ff4655] border border-zinc-200 dark:border-zinc-700/80 hover:border-[#ff4655] rounded-xl text-left transition-all cursor-pointer group shadow-sm"
               >
-                <span className="text-xs font-black text-white group-hover:text-white block uppercase tracking-wider">
+                <span className="text-xs font-black text-zinc-900 dark:text-white group-hover:text-white block uppercase tracking-wider">
                   {budget.label}
                 </span>
-                <span className="text-[9px] font-mono text-zinc-400 group-hover:text-white/80 block">
+                <span className="text-[9px] font-mono text-zinc-500 dark:text-zinc-400 group-hover:text-white/80 block">
                   {budget.desc}
                 </span>
               </button>

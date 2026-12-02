@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   FALLBACK_PRODUCT_IMAGE, 
   resolveImageUrl, 
@@ -34,6 +34,10 @@ export const SafeProductImage: React.FC<ProductImageProps> = ({
     }
   }
 
+  useEffect(() => {
+    setHasError(false);
+  }, [candidate]);
+
   if (!candidate) {
     return (
       <div className={containerClassName}>
@@ -57,6 +61,7 @@ export const SafeProductImage: React.FC<ProductImageProps> = ({
           alt={alt}
           className={className}
           loading="lazy"
+          referrerPolicy="no-referrer"
           onError={() => setHasError(true)}
         />
       </div>

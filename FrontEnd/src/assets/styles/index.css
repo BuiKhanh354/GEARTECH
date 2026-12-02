@@ -220,3 +220,110 @@ code {
 .glow-blue {
   box-shadow: 0 0 25px -4px rgba(37, 99, 235, 0.45);
 }
+
+/* Cohesive Midnight Slate-Navy Dark Mode for Admin Centre */
+.dark .admin-shell .bg-white {
+  background-color: #111827 !important;
+}
+.dark .admin-shell .bg-slate-50,
+.dark .admin-shell .bg-slate-50\/80 {
+  background-color: #1e293b !important;
+}
+.dark .admin-shell .bg-slate-100 {
+  background-color: #1e293b !important;
+}
+.dark .admin-shell .border-slate-200,
+.dark .admin-shell .border-slate-100,
+.dark .admin-shell .border-slate-300 {
+  border-color: #1f2937 !important;
+}
+.dark .admin-shell .divide-slate-100 > :not(:last-child),
+.dark .admin-shell .divide-slate-200 > :not(:last-child) {
+  border-color: #1f2937 !important;
+}
+.dark .admin-shell .text-slate-900,
+.dark .admin-shell .text-slate-800 {
+  color: #f1f5f9 !important;
+}
+.dark .admin-shell .text-slate-700,
+.dark .admin-shell .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+.dark .admin-shell .text-slate-500,
+.dark .admin-shell .text-slate-400 {
+  color: #94a3b8 !important;
+}
+.dark .admin-shell input,
+.dark .admin-shell select,
+.dark .admin-shell textarea {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+.dark .admin-shell tr:hover {
+  background-color: rgba(30, 41, 59, 0.55) !important;
+}
+
+/* Soft translucent dark tints for status badges, KPI icons & info boxes in Admin Dark Mode */
+.dark .admin-shell .bg-blue-50,
+.dark .admin-shell .bg-blue-50\/60 {
+  background-color: rgba(37, 99, 235, 0.14) !important;
+}
+.dark .admin-shell .border-blue-100,
+.dark .admin-shell .border-blue-200 {
+  border-color: rgba(59, 130, 246, 0.3) !important;
+}
+.dark .admin-shell .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+}
+.dark .admin-shell .border-emerald-100,
+.dark .admin-shell .border-emerald-200 {
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+.dark .admin-shell .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+}
+.dark .admin-shell .border-amber-100,
+.dark .admin-shell .border-amber-200 {
+  border-color: rgba(245, 158, 11, 0.3) !important;
+}
+.dark .admin-shell .bg-violet-50,
+.dark .admin-shell .bg-purple-50 {
+  background-color: rgba(139, 92, 246, 0.14) !important;
+}
+.dark .admin-shell .border-violet-200,
+.dark .admin-shell .border-purple-200 {
+  border-color: rgba(139, 92, 246, 0.3) !important;
+}
+.dark .admin-shell .bg-rose-50,
+.dark .admin-shell .bg-red-50 {
+  background-color: rgba(244, 63, 94, 0.14) !important;
+}
+.dark .admin-shell .border-rose-200,
+.dark .admin-shell .border-red-200 {
+  border-color: rgba(244, 63, 94, 0.3) !important;
+}
+.dark .admin-shell .text-blue-700,
+.dark .admin-shell .text-blue-800 {
+  color: #93c5fd !important;
+}
+.dark .admin-shell .text-emerald-700,
+.dark .admin-shell .text-emerald-800 {
+  color: #6ee7b7 !important;
+}
+.dark .admin-shell .text-amber-700,
+.dark .admin-shell .text-amber-800 {
+  color: #fcd34d !important;
+}
+.dark .admin-shell .text-violet-700,
+.dark .admin-shell .text-purple-700 {
+  color: #c4b5fd !important;
+}
+.dark .admin-shell .text-rose-700,
+.dark .admin-shell .text-red-700 {
+  color: #fda4af !important;
+}
+.dark .admin-shell code {
+  background-color: #1e293b !important;
+  color: #93c5fd !important;
+}

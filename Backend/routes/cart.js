@@ -4,6 +4,7 @@ const router = express.Router();
 const Cart = require('../models/Cart');
 const CartItem = require('../models/CartItem');
 const Product = require('../models/Product');
+const ProductImage = require('../models/ProductImage');
 const Customer = require('../models/Customer');
 const User = require('../models/User');
 const { auth } = require('../middleware/auth');
@@ -129,13 +130,24 @@ async function formatCartDetails(cart) {
       calculatedSubtotal += lineTotal;
     }
 
+    const firstGallery = Array.isArray(product.gallery) ? product.gallery.find(Boolean) : '';
+    const firstImage = Array.isArray(product.images) ? product.images.find(Boolean) : '';
+    let resolvedImage = (product.imageEmoji && /^(https?:\/\/|\/|data:image\/)/i.test(product.imageEmoji))
+      ? product.imageEmoji
+      : (firstGallery || firstImage || product.imageUrl || product.image || '');
+    if (!resolvedImage) {
+      const pImg = await ProductImage.findOne({ productId: product._id }).sort({ isPrimary: -1, sortOrder: 1 });
+      resolvedImage = pImg?.imageUrl || product.imageEmoji || '📦';
+    }
+
     formattedItems.push({
       _id: item._id,
       productId: product._id,
       title: product.title || product.name,
       slug: product.slug,
       sku: product.sku,
-      imageEmoji: product.imageEmoji || '📦',
+      imageEmoji: resolvedImage,
+      gallery: Array.isArray(product.gallery) ? product.gallery : [],
       currentPrice: effectivePrice,
       price: effectivePrice,
       oldPrice: originalPrice > effectivePrice ? originalPrice : undefined,

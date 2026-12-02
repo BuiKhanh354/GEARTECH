@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'motion/react'
 import { formatPrice } from '../../utils/format'
+import { SafeProductImage } from '../common/ProductImage'
 import { useCartStore } from '../../store/cartStore'
 import { useAuthStore } from '../../store/authStore'
 import { categoryService, type CategoryItem } from '../../services/categoryService'
@@ -231,12 +232,12 @@ export default function Header() {
               to="/Trang-chu" 
               className="group flex items-center gap-3 tracking-widest text-lg font-black uppercase text-zinc-900 dark:text-white hover:opacity-95 transition-opacity"
             >
-              <span className="flex items-center justify-center w-9 h-9 rounded bg-[#ff4655] text-white shadow-[0_0_15px_rgba(255,70,85,0.45)] group-hover:scale-105 transition-transform duration-300">
-                <GameController size={20} weight="fill" />
+              <span className="flex items-center justify-center w-11 h-11 rounded-lg bg-white border border-zinc-200 dark:border-zinc-700 p-0.5 shadow-sm group-hover:scale-105 transition-transform duration-300 overflow-hidden">
+                <img src="/vaa-logo.png" alt="VAA Logo" className="w-full h-full object-contain" />
               </span>
               <div className="flex flex-col">
                 <span className="text-sm font-black tracking-[0.22em] leading-none text-zinc-900 dark:text-white">GEARTECH</span>
-                <span className="text-[8px] font-bold tracking-[0.35em] text-[#ff4655] mt-1">VALORANT ED.</span>
+                <span className="text-[8px] font-bold tracking-[0.28em] text-[#ff4655] mt-1">TECH MARKETPLACE</span>
               </div>
             </Link>
           </div>
@@ -567,8 +568,13 @@ export default function Header() {
                       ) : (
                         cartItems.map((item) => (
                           <div key={item.id} className="p-4 flex items-start gap-3 hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition-colors">
-                            <div className="w-10 h-10 rounded-lg bg-zinc-100 dark:bg-zinc-900 flex items-center justify-center text-xl shrink-0 border border-zinc-200 dark:border-zinc-800">
-                              {item.imageEmoji}
+                            <div className="w-11 h-11 rounded-lg bg-zinc-100 dark:bg-zinc-900 flex items-center justify-center shrink-0 border border-zinc-200 dark:border-zinc-800 overflow-hidden">
+                              <SafeProductImage
+                                src={item.imageEmoji}
+                                gallery={item.gallery}
+                                alt={item.title}
+                                className="w-full h-full object-cover"
+                              />
                             </div>
                             <div className="flex-1 min-w-0">
                               <h4 className="text-xs font-bold text-zinc-900 dark:text-white truncate">{item.title}</h4>

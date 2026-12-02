@@ -136,7 +136,7 @@ const LoginPage: React.FC = () => {
             </span>
             <div className="text-left flex flex-col">
               <span className="text-xs font-black tracking-[0.25em] leading-none text-zinc-900 dark:text-white dark:text-glow">GEARTECH</span>
-              <span className="text-[7px] font-bold tracking-[0.4em] text-[#ff4655] mt-0.5">VALORANT ED.</span>
+              <span className="text-[7px] font-bold tracking-[0.3em] text-[#ff4655] mt-0.5">TECH MARKETPLACE</span>
             </div>
           </Link>
           <span className="text-[7px] font-mono text-zinc-400 dark:text-zinc-650 uppercase tracking-[0.3em] block">// IDENTITY_GATEWAY_V1</span>
