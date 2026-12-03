@@ -56,9 +56,10 @@ async function chat({ messages, systemPrompt, tools = null, timeoutMs = 25000, o
       model: DEFAULT_MODEL,
       messages: formattedMessages,
       stream: false,
+      keep_alive: '30m',
       options: options || {
         temperature: 0.1,
-        num_predict: 350
+        num_predict: 220
       }
     };
 

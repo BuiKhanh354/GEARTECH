@@ -21,57 +21,58 @@ async function processChatConsultation({ messages, productId = null }) {
   // 1. Kiểm tra trạng thái sẵn sàng của Ollama
   const ollamaStatus = await checkStatus();
 
-  // NẾU OLLAMA KHẢ DỤNG: SỬ DỤNG CƠ CHẾ AI AGENT TOOL CALLING
+  // NẾU OLLAMA KHẢ DỤNG: SỬ DỤNG CƠ CHẾ AI AGENT TOOL CALLING (tối ưu 1-pass cho laptop CPU/iGPU)
   if (ollamaStatus.available && ollamaStatus.modelReady) {
     try {
-      const systemPromptStep1 = `Bạn là Chuyên gia tư vấn của sàn thương mại điện tử GearTech.
+      const lowerMsg = lastUserMsg.toLowerCase();
+      const HARDWARE_CATS = [
+        { pattern: /\b(mac|macbook)\b/i, cat: 'Laptop', kw: 'macbook' },
+        { pattern: /\bapple\b/i, cat: 'Laptop', kw: 'apple' },
+        { pattern: /\blaptop\b/i, cat: 'Laptop', kw: 'laptop' },
+        { pattern: /\b(bàn phím|phím)\b/i, cat: 'Bàn phím', kw: 'bàn phím' },
+        { pattern: /\bchuột\b/i, cat: 'Chuột', kw: 'chuột' },
+        { pattern: /\bmàn hình\b/i, cat: 'Màn hình', kw: 'màn hình' },
+        { pattern: /\btai nghe\b/i, cat: 'Tai nghe', kw: 'tai nghe' },
+        { pattern: /\b(vga|gpu|card)\b/i, cat: 'GPU', kw: 'gpu' },
+        { pattern: /\b(pc|máy tính)\b/i, cat: 'PC', kw: 'pc' }
+      ];
+      const matched = HARDWARE_CATS.find(item => item.pattern.test(lowerMsg));
+
+      let toolArgs = null;
+      let rawToolMessage = null;
+
+      if (matched) {
+        // Fast-path: đã nhận diện rõ danh mục -> truy vấn MongoDB ngay, bỏ qua bước 1 để giảm 50% thời gian chờ CPU
+        toolArgs = {
+          categoryName: matched.cat,
+          keyword: matched.kw || lastUserMsg
+        };
+        rawToolMessage = {
+          role: 'assistant',
+          content: '',
+          tool_calls: [{
+            id: 'call_auto_' + Date.now(),
+            function: { name: 'query_mongodb_products', arguments: toolArgs }
+          }]
+        };
+        console.log('⚡ Fast-path truy vấn MongoDB cho:', matched.cat);
+      } else {
+        const systemPromptStep1 = `Bạn là Chuyên gia tư vấn của sàn thương mại điện tử GearTech.
 GearTech là đại lý phân phối chính hãng các sản phẩm công nghệ của Apple, ASUS, Logitech, Razer, Acer, Lenovo, Corsair, Dell, v.v.
 Nhiệm vụ: Khi khách hàng nhắc đến bất kỳ thiết bị công nghệ nào (MacBook, Laptop, Bàn phím, Chuột, Màn hình, Tai nghe, PC, VGA, v.v.) hoặc hỏi shop có bán sản phẩm hay không, bạn BẮT BUỘC PHẢI gọi công cụ 'query_mongodb_products' ngay lập tức để kiểm tra kho hàng thực tế của GearTech trước khi trả lời.
 Chỉ trả lời văn bản thông thường khi khách chỉ chào hỏi xã giao (chào bạn, hello, hi) hoặc cảm ơn.`;
 
-      const step1Result = await chat({
-        messages: messages.slice(-4),
-        systemPrompt: systemPromptStep1,
-        tools: [MONGODB_PRODUCT_TOOL],
-        timeoutMs: 15000
-      });
+        const step1Result = await chat({
+          messages: messages.slice(-4),
+          systemPrompt: systemPromptStep1,
+          tools: [MONGODB_PRODUCT_TOOL],
+          timeoutMs: 20000
+        });
 
-      // 1. Kiểm tra xem AI có tự phát lệnh Tool Call không
-      let toolArgs = null;
-      let rawToolMessage = step1Result.rawMessage;
-
-      if (step1Result.toolCalls && step1Result.toolCalls.length > 0) {
-        toolArgs = step1Result.toolCalls[0].function?.arguments || {};
-        console.log('🤖 AI tự phát lệnh Tool Call truy vấn MongoDB:', toolArgs);
-      } else {
-        // Dự phòng thông minh: Nếu người dùng hỏi mua/tư vấn sản phẩm nhưng AI 1.5B chưa gọi tool
-        const lowerMsg = lastUserMsg.toLowerCase();
-        const HARDWARE_CATS = [
-          { pattern: /\b(mac|macbook)\b/i, cat: 'Laptop', kw: 'macbook' },
-          { pattern: /\bapple\b/i, cat: 'Laptop', kw: 'apple' },
-          { pattern: /\blaptop\b/i, cat: 'Laptop', kw: 'laptop' },
-          { pattern: /\b(bàn phím|phím)\b/i, cat: 'Bàn phím', kw: 'bàn phím' },
-          { pattern: /\bchuột\b/i, cat: 'Chuột', kw: 'chuột' },
-          { pattern: /\bmàn hình\b/i, cat: 'Màn hình', kw: 'màn hình' },
-          { pattern: /\btai nghe\b/i, cat: 'Tai nghe', kw: 'tai nghe' },
-          { pattern: /\b(vga|gpu|card)\b/i, cat: 'GPU', kw: 'gpu' },
-          { pattern: /\b(pc|máy tính)\b/i, cat: 'PC', kw: 'pc' }
-        ];
-        const matched = HARDWARE_CATS.find(item => item.pattern.test(lowerMsg));
-        if (matched) {
-          toolArgs = {
-            categoryName: matched.cat,
-            keyword: matched.kw || lastUserMsg
-          };
-          rawToolMessage = {
-            role: 'assistant',
-            content: '',
-            tool_calls: [{
-              id: 'call_auto_' + Date.now(),
-              function: { name: 'query_mongodb_products', arguments: toolArgs }
-            }]
-          };
-          console.log('⚡ Hệ thống tự động kích hoạt truy vấn MongoDB cho:', matched.cat);
+        rawToolMessage = step1Result.rawMessage;
+        if (step1Result.toolCalls && step1Result.toolCalls.length > 0) {
+          toolArgs = step1Result.toolCalls[0].function?.arguments || {};
+          console.log('🤖 AI tự phát lệnh Tool Call truy vấn MongoDB:', toolArgs);
         }
       }
 
@@ -102,8 +103,8 @@ QUY TẮC BẮT BUỘC:
         const step2Result = await chat({
           messages: step2Messages,
           systemPrompt: systemPromptStep2,
-          tools: [MONGODB_PRODUCT_TOOL],
-          timeoutMs: 25000
+          tools: null,
+          timeoutMs: 40000
         });
 
         if (step2Result.replyContent && step2Result.replyContent.length > 10) {
