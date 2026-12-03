@@ -50,6 +50,8 @@ export const aiService = {
       const response = await apiClient.post<AIChatResponse>('/ai/chat', {
         messages,
         productId
+      }, {
+        timeout: 60000
       });
       return response.data;
     } catch (error: any) {
