@@ -35,8 +35,10 @@ export const cartService = {
   // DELETE /api/cart/items/:productId
   async removeItem(productId: string): Promise<CartResponse> {
     try {
-      const res = await api.delete<CartResponse>(`/cart/items/${productId}`)
-      return res.data
+      const res = await api.delete<{ message?: string; cart?: CartResponse } & CartResponse>(
+        `/cart/items/${productId}`
+      )
+      return res.data?.cart ?? res.data
     } catch (err) {
       throw toAppError(err)
     }

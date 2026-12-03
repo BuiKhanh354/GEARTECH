@@ -45,17 +45,31 @@ export default function CartScreen() {
   const updateMutation = useMutation({
     mutationFn: ({ productId, quantity }: { productId: string; quantity: number }) =>
       cartService.updateItem(productId, { quantity }),
-    onSuccess: invalidate
+    onSuccess: (updatedCart) => {
+      if (updatedCart && Array.isArray(updatedCart.items)) {
+        queryClient.setQueryData(['cart'], updatedCart)
+        setCartCount(updatedCart)
+      }
+      invalidate()
+    },
+    onError: (err: Error) => Alert.alert('Không thể cập nhật giỏ hàng', err.message)
   })
 
   const removeMutation = useMutation({
     mutationFn: (productId: string) => cartService.removeItem(productId),
-    onSuccess: invalidate
+    onSuccess: (updatedCart) => {
+      if (updatedCart && Array.isArray(updatedCart.items)) {
+        queryClient.setQueryData(['cart'], updatedCart)
+        setCartCount(updatedCart)
+      }
+      invalidate()
+    },
+    onError: (err: Error) => Alert.alert('Không thể xóa sản phẩm', err.message)
   })
 
   const confirmRemove = async (item: CartItem) => {
     const ok = await confirmAsync('Xóa sản phẩm', `Bỏ "${item.title}" khỏi giỏ hàng?`)
-    if (ok) removeMutation.mutate(item.productId)
+    if (ok) removeMutation.mutate(item.productId || item._id)
   }
 
   const changeQty = (item: CartItem, delta: number) => {
@@ -118,9 +132,16 @@ export default function CartScreen() {
             onPress={async () => {
               const ok = await confirmAsync('Xóa giỏ hàng', 'Bỏ tất cả sản phẩm khỏi giỏ hàng?')
               if (ok) {
-                await cartService.clearCart()
-                resetCartCount()
-                invalidate()
+                try {
+                  await cartService.clearCart()
+                  resetCartCount()
+                  queryClient.setQueryData(['cart'], (old: any) =>
+                    old ? { ...old, items: [], subtotal: 0, totalCount: 0 } : old
+                  )
+                  invalidate()
+                } catch (err: any) {
+                  Alert.alert('Không thể xóa giỏ hàng', err?.message || 'Vui lòng thử lại.')
+                }
               }
             }}
           >
@@ -213,10 +234,11 @@ export default function CartScreen() {
                 <View style={styles.itemRight}>
                   <TouchableOpacity
                     onPress={() => confirmRemove(item)}
-                    hitSlop={8}
+                    disabled={removeMutation.isPending}
+                    hitSlop={10}
                     style={styles.deleteIconBtn}
                   >
-                    <Ionicons name="close" size={16} color={palette.muted} />
+                    <Ionicons name="trash-outline" size={16} color={palette.danger} />
                   </TouchableOpacity>
 
                   {item.isAvailable ? (
@@ -377,7 +399,12 @@ const styles = StyleSheet.create({
     minWidth: 80
   },
   deleteIconBtn: {
-    padding: 2
+    width: 28,
+    height: 28,
+    borderRadius: radius.pill,
+    backgroundColor: palette.dangerSoft,
+    alignItems: 'center',
+    justifyContent: 'center'
   },
   qtyRow: {
     flexDirection: 'row',
